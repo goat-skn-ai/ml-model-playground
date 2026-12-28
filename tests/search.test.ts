@@ -10,6 +10,7 @@ describe('조합 찾기', () => {
     bagging: 9,
     logistic: 4,
     regtree: 12,
+    svr: 8,
     svc: 12,
     forest: 9,
     boost: 12,
@@ -34,7 +35,7 @@ describe('조합 찾기', () => {
           expect(plan(s)).toMatchObject({ total: n, count, fits: count * 5, error: '' })
           const src = searchCode(s)
           expect(src).toContain(random ? 'RandomizedSearchCV(' : 'GridSearchCV(')
-          expect(src).toContain("('model', ")
+          expect(src).toContain(id === 'svr' ? "('svr', SVR(" : "('model', ")
           expect(src).toContain('search.fit(X_train, y_train)')
           expect(src).toContain("error_score='raise'")
           expect(src).not.toMatch(/n_jobs|postMessage/)

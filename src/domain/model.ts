@@ -27,6 +27,7 @@ export type Config = {
   C: number
   max_iter: number
   kernel: 'linear' | 'rbf'
+  epsilon?: number
   gamma: 'scale' | number
   n_estimators: number
   max_features: 'sqrt' | 'log2' | 'all'
@@ -120,6 +121,7 @@ export const models = {
     group: 'SVM',
     datasets: ['iris', 'moons', 'cancer'] as Dataset[],
   },
+  svr: { id: 'svr', view: 'svr', name: 'SVR', group: 'SVM', datasets: reg },
   forest: {
     id: 'forest',
     view: 'forest',
@@ -198,7 +200,8 @@ export function defaults(dataset: Dataset = 'iris', id: ModelId = 'decision-tree
     degree: 2,
     C: 1,
     max_iter: 100,
-    kernel: 'linear',
+    kernel: id === 'svr' ? 'rbf' : 'linear',
+    ...(id === 'svr' ? { epsilon: 0.1 } : {}),
     gamma: 'scale',
     n_estimators: id === 'forest' ? (regression(dataset) ? 300 : 200) : regression(dataset) ? 200 : 100,
     learning_rate: regression(dataset) ? 0.05 : 0.1,
@@ -288,6 +291,7 @@ export function normalize(input: Partial<Config>): Config {
   if (Number.isInteger(input.n_estimators) && input.n_estimators! > treeLimit(c))
     c.n_estimators = treeLimit(c)
   else c.n_estimators = Math.min(c.n_estimators, treeLimit(c))
+  if (id === 'svr' && c.kernel === 'linear') c.gamma = 'scale'
   if (c.kernel === 'rbf' && gammas.includes(input.gamma as never)) c.gamma = input.gamma!
   if (id !== model.id) return c
   for (const k of numericKeys) {
@@ -397,6 +401,9 @@ export type Learned = {
   intercept?: number
   probes?: { point: number[]; prediction: number; neighbors: number[][] }[]
   grid?: number[][]
+  supportCount?: number
+  tube?: number
+  effectiveGamma?: number
   curve?: number[][]
   outside?: number[]
   rows: number
@@ -458,6 +465,7 @@ export function settingsRows(a: Config, b: Config) {
     C: cLabel,
     max_iter: '최대 반복 횟수',
     kernel: '커널',
+    epsilon: '허용 오차',
     gamma: 'gamma',
     n_estimators: '트리 수',
     max_features: '특성 후보 수',
@@ -494,6 +502,7 @@ export function settingsRows(a: Config, b: Config) {
     logistic: ['C', 'max_iter'],
     regtree: ['max_depth', 'min_samples_leaf'],
     poly: ['degree'],
+    svr: ['kernel', 'C', 'epsilon', ...(a.kernel === 'rbf' && b.kernel === 'rbf' ? ['gamma'] : [])],
     svc: ['kernel', 'C', ...(a.kernel === 'rbf' || b.kernel === 'rbf' ? ['gamma'] : [])],
     forest: ['n_estimators', 'max_depth', 'max_features'],
     boost: ['n_estimators', 'learning_rate', 'max_depth'],
@@ -537,6 +546,7 @@ type Control = {
     | 'max_samples'
     | 'degree'
     | 'C'
+    | 'epsilon'
     | 'gamma'
     | 'kernel'
     | 'max_depth'
@@ -621,6 +631,34 @@ export function controls(c: Config): Control[] {
         depth,
         opt('min_samples_leaf', '잎에 남길 최소 수', '높이면 적은 사례만 모인 잎이 줄어듭니다.', 1, 50),
       ]
+    case 'svr': {
+      const values = [0.01, 0.1, 1, 10, 100]
+      return [
+        opt('kernel', '커널', 'linear는 직선, rbf는 휘어진 예측선을 만들 수 있습니다.', 0, 1, [
+          'linear',
+          'rbf',
+        ]),
+        opt(
+          'C',
+          cLabel,
+          '클수록 허용 범위를 벗어난 오차를 더 무겁게 봅니다.',
+          0.01,
+          values.at(-1)!,
+          values,
+        ),
+        opt(
+          'epsilon',
+          '허용 오차',
+          '예측선 위아래로 이만큼은 벌점을 주지 않습니다. 정답을 표준화한 값의 크기입니다.',
+          0.01,
+          1,
+          [0.01, 0.05, 0.1, 0.2, 0.5, 1],
+        ),
+        ...(c.kernel === 'rbf'
+          ? [opt('gamma', 'gamma', '클수록 한 점의 영향이 가까운 곳에 집중됩니다.', 0, 10, gammas)]
+          : []),
+      ]
+    }
     case 'svc':
       return [
         opt('kernel', '커널', 'linear는 직선, rbf는 휘어진 경계를 만들 수 있습니다.', 0, 1, [

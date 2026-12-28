@@ -9,7 +9,7 @@ import Regression from './Regression.vue'
 import Neighbors from './Neighbors.vue'
 import Linear from './Linear.vue'
 import Plot from './Plot.vue'
-import { models } from '../domain/model'
+import { models, quantity } from '../domain/model'
 import { regressionBaseline } from '../domain/interpret'
 import { data, positive } from '../domain/data'
 import { fmt, isCV, type Config, type Result } from '../domain/model'
@@ -30,6 +30,7 @@ const views = {
   forest: Ensemble,
   boost: Ensemble,
   logistic: Logistic,
+  svr: null,
   svc: Svc,
 }
 const labels = computed(() =>
@@ -59,7 +60,11 @@ const measures = computed(() => metrics(props.c, props.r, cv.value))
       </p></template
     >
     <div class="scroll" tabindex="0">
-      <table class="scores" :class="{ 'wide-values': c.dataset === 'penguins' }">
+      <table
+        class="scores"
+        :data-svr="c.model === 'svr' || undefined"
+        :class="{ 'wide-values': c.dataset === 'penguins' }"
+      >
         <thead>
           <tr>
             <th>지표</th>
@@ -267,6 +272,31 @@ const measures = computed(() => metrics(props.c, props.r, cv.value))
       :c="c"
       :cv="cv"
     />
+    <template v-else-if="c.model === 'svr'">
+      <h3>예측선과 허용 오차 범위</h3>
+      <p>
+        {{ cv ? '테스트를 뺀 전체 행으로 다시 학습한 모델에서 ' : '' }}학습 {{ r.tree.rows }}행 중 서포트
+        벡터는 {{ r.tree.supportCount }}개입니다. epsilon 설정값이 {{ c.epsilon }}일 때 허용 오차는 학습
+        정답 표준편차의 {{ c.epsilon }}배로, 위아래 {{ quantity(c.dataset, r.tree.tube!) }}입니다.
+      </p>
+      <p v-if="r.tree.effectiveGamma">
+        점수를 낸 모델의 gamma는 {{ +r.tree.effectiveGamma.toPrecision(6) }}입니다.
+      </p>
+      <p>
+        실선은 예측선, 옅은 띠는 허용 오차 범위입니다.
+        <template v-if="r.tree.rows > 500"
+          >학습점이 500개를 넘어 점이 겹치므로 테두리를 생략했습니다.</template
+        >
+        <template v-else>테두리가 있는 점은 그림 속 모델의 서포트 벡터입니다.</template>
+      </p>
+      <p v-if="r.tree.features.length > 1">
+        점수는 모든 열을 쓴 모델의 결과입니다. 그림은 {{ ds.columns[r.tree.axis!] }} 한 열만으로 따로
+        학습했습니다.
+        <template v-if="c.kernel === 'rbf' && c.gamma === 'scale'"
+          >그림 속 모델의 gamma는 1입니다.</template
+        >
+      </p>
+    </template>
     <component
       v-else
       :is="views[models[c.model].view]"
@@ -286,14 +316,18 @@ const measures = computed(() => metrics(props.c, props.r, cv.value))
       :step="!!r.tree.outside || !!r.tree.nodes.length"
       :points="r.tree.points!"
       :line="r.tree.curve"
-      :x="ds.columns[0]"
+      :x="ds.columns[c.model === 'svr' ? r.tree.axis! : 0]"
+      :tube="r.tree.tube"
+      :vectors="c.model === 'svr' ? r.tree.vectors : undefined"
       :y="ds.columns.at(-1)!"
       :title="
-        r.tree.outside || r.tree.nodes.length
-          ? '학습한 펭귄과 계단 모양 예측선'
-          : models[c.model].view === 'poly'
-            ? c.degree + '차 예측 곡선 · ' + ds.columns[0] + ' 한 열'
-            : '학습한 펭귄과 예측 직선'
+        c.model === 'svr'
+          ? '학습점과 SVR 예측선'
+          : r.tree.outside || r.tree.nodes.length
+            ? '학습한 펭귄과 계단 모양 예측선'
+            : models[c.model].view === 'poly'
+              ? c.degree + '차 예측 곡선 · ' + ds.columns[0] + ' 한 열'
+              : '학습한 펭귄과 예측 직선'
       "
     />
     <details>

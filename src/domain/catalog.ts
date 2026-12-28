@@ -24,7 +24,10 @@ export const groups: { name: string; items: Entry[] }[] = [
   },
   {
     name: 'SVM',
-    items: [['SVC', '분류', '두 무리 사이에 여유가 넓은 경계를 찾습니다.']],
+    items: [
+      ['SVC', '분류', '두 무리 사이에 여유가 넓은 경계를 찾습니다.'],
+      ['SVR', '회귀', '작은 오차는 허용하면서 추세를 찾습니다.'],
+    ],
   },
   {
     name: '앙상블',

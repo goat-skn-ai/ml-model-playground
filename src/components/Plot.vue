@@ -7,6 +7,9 @@ const p = defineProps<{
   x: string
   y: string
   title: string
+  tube?: number
+  previous?: number[][]
+  vectors?: number[][]
   diagonal?: boolean
   step?: boolean
   grid?: number[][]
@@ -21,7 +24,8 @@ function roundRange(low: number, high: number) {
 }
 const bounds = computed(() => {
   if (p.grid) return [-2, 3, -2, 3, 1, 1]
-  const rows = [...p.points, ...(p.line ?? [])]
+  const rows = [...p.points, ...(p.line ?? []), ...(p.previous ?? [])]
+  if (p.tube && p.line) for (const [x, y] of p.line) rows.push([x, y + p.tube], [x, y - p.tube])
   const x = rows.map((r) => r[0]),
     y = rows.map((r) => r[1])
   const low = Math.min(...x, ...y),
@@ -58,6 +62,8 @@ const linePath = computed(() =>
     )
     .join(''),
 )
+const coordinates = (line: number[][], offset = 0) =>
+  line.map(([x, y]) => sx(x) + ',' + sy(y + offset)).join(' ')
 </script>
 <template>
   <Figure :title="title"
@@ -83,6 +89,20 @@ const linePath = computed(() =>
         stroke-width="2"
         stroke-dasharray="6 4"
       />
+      <polygon
+        v-if="line && tube"
+        :points="coordinates(line, tube) + ' ' + coordinates([...line].reverse(), -tube)"
+        fill="var(--c1)"
+        opacity=".2"
+      />
+      <polyline
+        v-if="previous"
+        :points="coordinates(previous)"
+        fill="none"
+        stroke="var(--c0)"
+        stroke-width="4"
+        stroke-dasharray="9 6"
+      />
       <path v-if="line" :d="linePath" fill="none" stroke="var(--c1)" stroke-width="3" />
       <g :opacity="points.length > 500 ? 0.45 : 0.8">
         <template v-for="([a, b, label], i) in points" :key="i">
@@ -90,6 +110,16 @@ const linePath = computed(() =>
           <circle v-else :cx="sx(a)" :cy="sy(b)" :r="points.length > 500 ? 2.5 : 4" fill="var(--c0)" />
         </template>
       </g>
+      <circle
+        v-for="([x, y], i) in vectors"
+        :key="'v' + i"
+        :cx="sx(x)"
+        :cy="sy(y)"
+        r="5.3"
+        stroke="var(--ink)"
+        stroke-width="1.5"
+        fill="none"
+      />
       <circle
         v-for="n in neighbors"
         :key="n[0]"

@@ -21,6 +21,7 @@ const terms = computed<Term[]>(
         poly: ['특성', '계수', '표준화', '과대적합'],
         regtree: ['잎', '깊이', '과대적합'],
         logistic: ['계수', '표준화', '기준값'],
+        svr: ['표준화', '서포트 벡터', '허용 오차 범위(epsilon tube)'],
         svc: ['표준화', '마진', '서포트 벡터'],
         voting: ['앙상블', 'Hard Voting', 'Soft Voting', '표준화'],
         bagging: ['앙상블', 'Bootstrap', 'OOB', '깊이'],
@@ -55,6 +56,22 @@ const terms = computed<Term[]>(
         </div>
       </div>
       <p>{{ intro.fit }}</p>
+      <template v-if="view === 'svr'">
+        <p>SVC는 종류를 나누는 경계를 찾고, SVR은 숫자를 예측하는 선을 찾습니다.</p>
+        <details>
+          <summary>epsilon, C, gamma를 바꾸면 어떻게 될까요?</summary>
+          <p>
+            사인 곡선 주변의 80점을 표준화하지 않고 rbf로 학습했습니다. 기준은 C 10, gamma 0.7, epsilon
+            0.1이고 서포트 벡터는 39개입니다. 나머지 그림은 기준에서 한 가지씩만 바꿨습니다.
+          </p>
+          <Figure title="같은 80점에 맞춘 네 예측선"
+            ><img
+              class="concept"
+              src="/images/svr-settings.svg"
+              alt="epsilon을 늘리면 허용 범위가 넓어지고 C를 줄이면 선이 완만해지며 gamma를 키우면 가까운 점에 민감해집니다."
+          /></Figure>
+        </details>
+      </template>
       <details v-if="view === 'svc'">
         <summary>C와 gamma를 바꾸면 어떻게 될까요?</summary>
         <Figure title="같은 반달 점에 맞춘 세 경계"

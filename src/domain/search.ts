@@ -53,6 +53,23 @@ export function fields(base: Config, folds: number) {
       ]
     case 'logistic':
       return [field('C', '규제 조절', C(), [0.01, 0.1, 1, 10])]
+    case 'svr':
+      return [
+        field('kernel', '커널', ['linear', 'rbf'], ['rbf']),
+        field('C', '규제 조절', C(), [1, 10]),
+        field(
+          'epsilon',
+          '허용 오차',
+          controls(c).find((x) => x.key === 'epsilon')!.values!,
+          [0.05, 0.1],
+        ),
+        field(
+          'gamma',
+          '한 점의 영향 범위',
+          ['scale', 0.01, 0.1, 1, 10],
+          ['scale', c.dataset === 'diabetes' ? 0.01 : 0.1],
+        ),
+      ]
     case 'svc':
       return [
         field('kernel', '커널', ['linear', 'rbf']),
@@ -135,7 +152,12 @@ export function plan(s: Search) {
   const groups = g.kernel
     ? ['linear', 'rbf']
         .filter((v) => g.kernel.includes(v))
-        .map((kernel) => ({ kernel: [kernel], C: g.C, ...(kernel === 'rbf' ? { gamma: g.gamma } : {}) }))
+        .map((kernel) => ({
+          kernel: [kernel],
+          C: g.C,
+          ...(g.epsilon ? { epsilon: g.epsilon } : {}),
+          ...(kernel === 'rbf' ? { gamma: g.gamma } : {}),
+        }))
     : [g]
   const total = groups.reduce((n, a) => n + Object.values(a).reduce((m, v) => m * v.length, 1), 0)
   const maxIterations = Math.min(total, limits.count, limit)
@@ -174,11 +196,13 @@ export function plan(s: Search) {
   return { groups, total, maxIterations, count, cost, cap, fits: count * k, error }
 }
 export const param = (key: string, c?: Config) =>
-  c?.model === 'bagging' && key === 'max_depth'
-    ? 'estimator__max_depth'
-    : key === 'k'
-      ? 'n_neighbors'
-      : key
+  c?.model === 'svr'
+    ? 'regressor__svr__' + key
+    : c?.model === 'bagging' && key === 'max_depth'
+      ? 'estimator__max_depth'
+      : key === 'k'
+        ? 'n_neighbors'
+        : key
 export function transfer(s: Search, row: Row) {
   return normalize({ ...cross(s.base, s.folds), ...row.params })
 }

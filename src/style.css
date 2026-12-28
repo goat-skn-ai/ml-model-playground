@@ -1321,6 +1321,15 @@ footer {
   #compare table.wide-values td {
     white-space: nowrap;
   }
+  table.scores[data-svr] {
+    font-size: min(4vw, max(15px, 0.88rem));
+  }
+  .scores[data-svr] th:first-child {
+    min-width: 3.3em;
+  }
+  .scores[data-svr] :is(th, td) {
+    padding-inline: 0.15em;
+  }
   #compare table:has(caption):not(.changes) {
     table-layout: auto;
   }

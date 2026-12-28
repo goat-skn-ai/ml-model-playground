@@ -4,6 +4,7 @@ import comparisons from '../python/comparisons.py?raw'
 import ensemble from '../python/ensemble.py?raw'
 import stages from '../python/stages.py?raw'
 import logistic from '../python/logistic.py?raw'
+import svr from '../python/svr.py?raw'
 import svc from '../python/svc.py?raw'
 import regtree from '../python/regtree.py?raw'
 import poly from '../python/poly.py?raw'
@@ -71,6 +72,7 @@ const implementations = {
   neighbors,
   linear,
   logistic,
+  svr,
   svc,
   regtree,
   poly,
@@ -84,7 +86,7 @@ export function code(input: Config, phase: 'run' | 'final' | 'both' = 'run', cha
   const columns =
     view === 'linear'
       ? c.columns.map((i) => data[c.dataset].keys[i])
-      : (view === 'neighbors' || view === 'regtree') && c.dataset === 'penguins'
+      : (view === 'neighbors' || view === 'regtree' || view === 'svr') && c.dataset === 'penguins'
         ? ['flipper_length_mm']
         : null
   const main = phase === 'final' ? test : split(c)
@@ -104,6 +106,7 @@ settings = dict(n_estimators=${c.n_estimators}, max_samples=${c.max_samples.toFi
     logistic: `settings = dict(C=${c.C}, max_iter=${c.max_iter})`,
     poly: `degree = ${c.degree}`,
     regtree: `settings = dict(max_depth=${c.max_depth}, min_samples_leaf=${c.min_samples_leaf})`,
+    svr: `settings = dict(kernel='${c.kernel}', C=${c.C}, epsilon=${c.epsilon}${c.kernel === 'linear' ? '' : ', gamma=' + (c.gamma === 'scale' ? "'scale'" : c.gamma)})`,
     svc: `settings = dict(kernel='${c.kernel}', C=${c.C}${c.kernel === 'linear' ? '' : ', gamma=' + (c.gamma === 'scale' ? "'scale'" : c.gamma)})`,
     forest: `settings = dict(n_estimators=${c.n_estimators}, max_depth=${c.max_depth}, n_jobs=1,
                 max_features=${c.max_features === 'all' ? 'None' : "'" + c.max_features + "'"}, oob_score=True)`,
@@ -167,6 +170,7 @@ settings = dict(n_estimators=${c.n_estimators}, max_samples=${c.max_samples.toFi
     .replace('MEAN_PROBABILITY', hard ? 'None' : 'model.predict_proba(values)')
     .replace('DETAIL_MEAN', hard ? 'probs.mean(axis=0)' : 'probability')
     .replace(/ *# regression\n([\s\S]*?) *# end regression\n/g, reg ? '$1' : '')
+    .replace(/ *# rbf\n([\s\S]*?) *# end rbf\n/g, c.kernel === 'rbf' ? '$1' : '')
     .replace('Estimator(', algorithm + '(')
     .replace(/ *# classification\n([\s\S]*?) *# end classification\n/g, reg ? '' : '$1')
     .replace(

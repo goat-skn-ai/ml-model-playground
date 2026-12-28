@@ -117,12 +117,20 @@ function position(row: Row) {
     점은 확인한 평균의 최솟값부터 최댓값 사이의 위치입니다. 순위는 소수점 아홉째 자리까지 비교합니다.
   </p>
   <div class="scroll" tabindex="0">
-    <table class="ranking" :class="{ bagging: s.base.model === 'bagging' }">
+    <table
+      class="ranking"
+      :class="{
+        bagging: s.base.model === 'bagging' || s.base.model === 'svr',
+        svr: s.base.model === 'svr',
+      }"
+    >
       <thead>
         <tr>
           <th>순위</th>
           <th class="parameter" v-for="f in varying" :key="f.key">
-            {{ f.name }}<small>{{ param(f.key, s.base) }}</small>
+            {{ f.name
+            }}<small v-if="s.base.model === 'svr'">regressor__<wbr />svr__<wbr />{{ f.key }}</small>
+            <small v-else>{{ param(f.key, s.base) }}</small>
           </th>
           <th>평균</th>
           <th>표준편차</th>
@@ -159,6 +167,15 @@ function position(row: Row) {
 .ranking th {
   white-space: nowrap;
   padding-inline: 0.5rem;
+}
+@media (min-width: 581px) {
+  .ranking.svr th.parameter {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .ranking.svr :is(th, td) {
+    padding-inline: 0.2rem;
+  }
 }
 @media (max-width: 580px) {
   .bagging thead {

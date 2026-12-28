@@ -27,7 +27,7 @@ const ds = computed(() => data[d.value])
       </p>
       <p class="note">
         {{
-          ['neighbors', 'regtree'].includes(view) && d === 'penguins'
+          ['neighbors', 'regtree', 'svr'].includes(view) && d === 'penguins'
             ? '세 열 중 날개 길이만 입력으로 사용합니다.'
             : ds.note
         }}

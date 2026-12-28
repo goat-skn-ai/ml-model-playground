@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" font-family="Pretendard,sans-serif" font-size="18" text-anchor="middle" fill="#162F49">
+<title>예측선과 허용 오차 범위</title>
+<rect width="480" height="300" fill="white"/>
+<text x="240" y="33" font-size="22" font-weight="700">예측선과 허용 오차 범위</text>
+<path d="M28 191L450 85V161L28 267Z" fill="#daf5ed" stroke="#248377" stroke-dasharray="6 4"/>
+<path d="M28 229L450 123" stroke="#006c61" stroke-width="3"/>
+<text x="414" y="116">예측선</text>
+<path d="M72 218v-38m-6 0h12m-12 38h12" stroke="#162F49" stroke-width="2"/>
+<text x="70" y="163">epsilon</text>
+<g fill="#2459ad"><circle cx="124" cy="212" r="5"/><circle cx="202" cy="202" r="6"/><circle cx="262" cy="159" r="5"/><circle cx="411" cy="147" r="5"/></g>
+<path d="M202 213v33" stroke="#2459ad"/><text x="202" y="269">범위 안 · 벌점 0</text>
+<path d="M321 67V117.4m-7 0h14" stroke="#c44913" stroke-width="4"/>
+<circle cx="321" cy="67" r="6" fill="#c44913"/>
+<text x="225" y="91" fill="#a53c13">벌점을 받는 부분</text><path d="M298 86h20" stroke="#a53c13"/>
+<text x="390" y="72">범위 밖</text>
+</svg>

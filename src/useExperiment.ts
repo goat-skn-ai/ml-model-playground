@@ -157,7 +157,7 @@ export function useExperiment() {
         discrete: undefined,
         votes: undefined,
         stages: undefined,
-        curve: undefined,
+        curve: active.model === 'svr' ? r.tree.curve : undefined,
         probes: r.tree.probes?.map((p) => ({ ...p, neighbors: p.neighbors.map((n) => [n[0]]) })),
         points: undefined,
         nodes: r.tree.nodes.slice(0, 1),

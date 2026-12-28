@@ -206,6 +206,18 @@ export function suggest(c: Config, r: Result) {
   }
   const view = models[c.model].view
   const over = gap(r) >= 0.05
+  if (view === 'svr') {
+    const values = controls(c).find((o) => o.key === 'C')!.values! as number[]
+    const i = values.indexOf(c.C)
+    const reduce = roundedGap(gap(r)) >= 0.05 && i > 0
+    if (!reduce && c.epsilon! >= 0.5)
+      return {
+        patch: { epsilon: 0.1 },
+        text: '허용 오차를 0.1로 줄여 검증 오차가 어떻게 달라지는지 봅니다.',
+      }
+    const C = values[i + (reduce || i === values.length - 1 ? -1 : 1)]
+    return { patch: { C }, text: 'C를 ' + direction(C) + ' 바꿔 학습과 검증 점수의 간격을 비교합니다.' }
+  }
   if (view === 'poly') {
     const degree = c.degree > 1 && (over || c.degree === 5) ? c.degree - 1 : c.degree + 1
     return {

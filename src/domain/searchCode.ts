@@ -21,6 +21,7 @@ export function searchCode(s: Search, live = false) {
     boost: ['ensemble', 'GradientBoosting' + kind],
     neighbors: ['neighbors', 'KNeighbors' + kind],
     logistic: ['linear_model', 'LogisticRegression'],
+    svr: ['svm', 'SVR'],
     svc: ['svm', 'SVC'],
     linear: [],
     poly: [],
@@ -35,7 +36,7 @@ export function searchCode(s: Search, live = false) {
           : param(f.key) + '=' + literal(c[f.key] as Value),
     )
   if (log) args.push('max_iter=' + c.max_iter)
-  else if (view !== 'neighbors') args.push('random_state=42')
+  else if (view !== 'neighbors' && view !== 'svr') args.push('random_state=42')
   const titanic = c.dataset === 'titanic'
   const scale = log || view === 'svc' || (view === 'neighbors' && c.scale)
   const dataset = inputSource(c).replace(/\n+def make_processor\(\):\n    return None/, '')
@@ -49,7 +50,7 @@ export function searchCode(s: Search, live = false) {
       Object.entries(g)
         .map(
           ([k, vs]) =>
-            "    'model__" +
+            (view === 'svr' ? "    '" : "    'model__") +
             param(k, c) +
             "': [" +
             vs.map((v) => (k === 'max_samples' ? Number(v).toFixed(1) : literal(v))).join(', ') +
@@ -59,7 +60,9 @@ export function searchCode(s: Search, live = false) {
       '\n}',
   )
   const candidates =
-    view === 'svc' ? '[\n    ' + dicts.join(',\n').replaceAll('\n', '\n    ') + '\n]' : dicts[0]
+    view === 'svc' || view === 'svr'
+      ? '[\n    ' + dicts.join(',\n').replaceAll('\n', '\n    ') + '\n]'
+      : dicts[0]
   const scoring = live ? 'progress' : "'" + metric + "'"
   const fit = `search.fit(X_train, y_train)
 print(search.best_params_)
@@ -74,7 +77,7 @@ print('찾기 전 설정', before, before.mean())`
 ${view === 'bagging' ? 'from sklearn.tree import DecisionTreeClassifier\n' : ''}from sklearn.${module} import ${model}
 from sklearn.pipeline import Pipeline
 from sklearn.model_selection import train_test_split, ${fold}, ${method}, cross_val_score
-${scale ? 'from sklearn.preprocessing import StandardScaler' : ''}
+${view === 'svr' ? 'from sklearn.compose import TransformedTargetRegressor\nfrom sklearn.preprocessing import StandardScaler' : scale ? 'from sklearn.preprocessing import StandardScaler' : ''}
 ${log ? 'import warnings\nfrom sklearn.exceptions import ConvergenceWarning' : ''}
 ${
   live
@@ -110,9 +113,16 @@ X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42${reg ? '' : ', stratify=y'}
 )
 
-estimator = Pipeline([
+${
+  view === 'svr'
+    ? `settings = dict(${args.join(', ')})
+estimator = TransformedTargetRegressor(
+    regressor=Pipeline([('scaler', StandardScaler()), ('svr', SVR(**settings))]),
+    transformer=StandardScaler())`
+    : `estimator = Pipeline([
 ${titanic ? "    ('processor', make_processor()),\n" : scale ? "    ('scaler', StandardScaler()),\n" : ''}    ('model', ${model}(${args.join(', ')})),
-])
+])`
+}
 cv = ${fold}(n_splits=${s.folds}, shuffle=True, random_state=42)
 ${grid} = ${candidates}
 search = ${method}(
@@ -148,9 +158,13 @@ def summary(scores):
     return dict(scores=scores.tolist(), mean=float(scores.mean()), sd=float(scores.std()))
 
 def settings(params):
-    return {('k' if k == 'model__n_neighbors' else ${view === 'bagging' ? "'max_depth' if k == 'model__estimator__max_depth' else " : ''}k[7:]):
+    ${
+      view === 'svr'
+        ? "return {k.removeprefix('regressor__svr__'): v for k, v in params.items()}"
+        : `return {('k' if k == 'model__n_neighbors' else ${view === 'bagging' ? "'max_depth' if k == 'model__estimator__max_depth' else " : ''}k[7:]):
             ('all' if k == 'model__max_features' and v is None else v)
-            for k, v in params.items()}
+            for k, v in params.items()}`
+    }
 
 rows = []
 for i, params in enumerate(search.cv_results_['params']):

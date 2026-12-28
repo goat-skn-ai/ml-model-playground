@@ -97,6 +97,15 @@ export function comparisonSummary(previous: Run, current: Run) {
   const reg = b.score.r2 !== undefined
   const { key, name, a: old, b: next } = changes[0]
   const multiple = changes.length > 1
+  const svr = current.config.model === 'svr'
+  const gamma = (r: Run) => (r.config.gamma === 'scale' ? 1 / r.config.columns.length : r.config.gamma)
+  const gammaDiff = gamma(current) - gamma(previous)
+  if (svr && !multiple && key === 'gamma' && gammaDiff === 0)
+    return (
+      '입력을 표준화하면 이 데이터에서 gamma의 scale 값은 ' +
+      gamma(current) +
+      '입니다. 두 설정의 실제 gamma가 같아 결과도 같습니다.'
+    )
   const unit = data[current.config.dataset].unit
   const n = b.matrix.flat().reduce((s, v) => s + v, 0)
   const limit = reg ? 0.005 : Math.max(0.005, 1 / Math.max(n, 1))
@@ -201,8 +210,19 @@ export function comparisonSummary(previous: Run, current: Run) {
   const explainFit = model !== 'voting' && (model !== 'bagging' || key === 'max_depth')
   if (explainFit && !multiple && !trend?.uncertain) {
     if (train > 0 && score < 0) interpretation = '과대적합을 의심해 볼 수 있습니다.'
-    else if (train < 0 && score < 0) interpretation = '규칙이 너무 단순해진 과소적합일 수 있습니다.'
-    else if (score > 0 && train !== 0)
+    else if (train < 0 && score < 0) {
+      if (
+        !svr ||
+        (key === 'C' && next < old) ||
+        (key === 'epsilon' && next > old) ||
+        (key === 'kernel' && current.config.kernel === 'linear') ||
+        (key === 'gamma' && gammaDiff < 0)
+      )
+        interpretation = '규칙이 너무 단순해진 과소적합일 수 있습니다.'
+      else if (key === 'gamma' && gammaDiff > 0)
+        interpretation =
+          '한 점의 영향이 좁아져, 학습점에서 떨어진 곳은 평균에 가까운 값으로 예측했을 수 있습니다.'
+    } else if (score > 0 && train !== 0)
       interpretation =
         train < 0 && diff < 0
           ? '학습과 평가 점수의 간격이 좁아져 과대적합이 줄었을 수 있습니다.'

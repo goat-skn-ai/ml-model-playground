@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Plot from './Plot.vue'
 import { computed } from 'vue'
 import { metrics, where } from '../domain/interpret'
 import { compare, settingsRows, measurement, comparisonSummary } from '../domain/compare'
@@ -45,6 +46,12 @@ const learned = computed(() => {
       ),
     ]
   }
+  if (t.supportCount !== undefined)
+    return [
+      size,
+      rows('서포트 벡터 수', (r) => r.result.tree.supportCount!),
+      rows('허용 오차 (위아래)', (r) => quantity(d, r.result.tree.tube!)),
+    ]
   if (t.support)
     return [
       size,
@@ -211,6 +218,24 @@ const zeros = computed(() => unchanged.value.filter((row) => row.values[0] === '
         </tbody>
       </table>
     </div>
+    <template
+      v-if="current.config.model === 'svr' && previous.result.tree.curve && current.result.tree.curve"
+    >
+      <p>
+        파선은 바꾸기 전, 실선은 바꾼 뒤의 예측선입니다.
+        <template v-if="current.result.tree.features.length > 1"
+          >그림은 입력 한 열만으로 따로 학습한 결과입니다.</template
+        >
+      </p>
+      <Plot
+        title="설정에 따른 예측선 변화"
+        :points="[]"
+        :previous="previous.result.tree.curve"
+        :line="current.result.tree.curve"
+        :x="data[current.config.dataset].columns[current.result.tree.axis!]"
+        :y="data[current.config.dataset].columns.at(-1)!"
+      />
+    </template>
     <h3>{{ current.result.tree.probes ? '선택한 입력의 이웃과 예측' : '학습한 값' }}</h3>
     <p v-if="current.result.tree.probes">
       위에서 고른 같은 입력을 비교합니다. KNN은 계수 없이 학습 데이터를 그대로 기억합니다.
