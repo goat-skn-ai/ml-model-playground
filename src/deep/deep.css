@@ -1,0 +1,274 @@
+.deep {
+  max-width: 980px;
+  margin: 2.3rem auto 4rem;
+  line-height: 1.66;
+  overflow-wrap: anywhere;
+}
+.deep h1 {
+  margin: 1rem 0 1.4rem;
+}
+.deep h2 {
+  margin: 0 0 1rem;
+}
+.deep h3 {
+  margin: 1.3rem 0 0.6rem;
+}
+.deep section,
+.deep article,
+.deep details {
+  border-top: 1px solid var(--line);
+  padding: 1.5rem 0;
+  margin: 0;
+}
+.deep .chapter {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.4rem;
+  padding: 1.55rem 1rem;
+  text-decoration: none;
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+}
+.deep .chapter:hover {
+  background: var(--area);
+}
+.chapter b,
+.chapter span {
+  font-size: 1.35rem;
+}
+.chapter span {
+  color: var(--green);
+  font-weight: 700;
+}
+.chapter p {
+  color: var(--sub);
+  margin: 0.3rem 0 0;
+}
+.deep .pair,
+.deep .inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  align-items: start;
+}
+.deep .inputs {
+  padding: 1.3rem;
+  background: var(--area);
+  border-radius: var(--radius);
+  margin: 1rem 0;
+}
+.deep .inputs :is(select, input) {
+  width: 100%;
+  min-width: 0;
+  display: block;
+  margin-top: 0.4rem;
+}
+.deep .inputs input[type='number'] {
+  background: var(--bg);
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  padding: 0.5rem;
+  border-radius: 5px;
+  font: inherit;
+}
+.deep .notice {
+  background: var(--area);
+  padding: 1rem 1.15rem;
+  border-left: 4px solid var(--green);
+  margin: 1rem 0;
+}
+.deep figure {
+  margin: 1rem auto;
+  max-width: 660px;
+  width: 100%;
+}
+.deep figure > svg,
+.deep img,
+.deep canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.deep img {
+  border-radius: 5px;
+}
+.deep figcaption {
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.65rem;
+}
+.deep .graph svg {
+  font:
+    17px Pretendard,
+    sans-serif;
+  fill: var(--sub);
+}
+.deep .legend {
+  display: flex;
+  gap: 0.4rem 1rem;
+  flex-wrap: wrap;
+  font-size: var(--small);
+  margin: 0.25rem 0;
+}
+.deep .legend span {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.deep :is(td, th) {
+  padding: 0.55rem 0.45rem;
+  white-space: normal;
+  font-variant-numeric: tabular-nums;
+}
+.deep table {
+  width: 100%;
+}
+.deep .matrix-grid {
+  min-width: 690px;
+}
+.deep pre {
+  white-space: pre;
+  overflow: auto;
+  max-height: 32rem;
+  max-width: 100%;
+}
+.deep summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.deep .controls-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.deep progress {
+  max-width: 100%;
+}
+.deep dt {
+  font-weight: 700;
+}
+.deep dd {
+  margin: 0 0 1rem;
+}
+.deep .split {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.deep .split > * {
+  flex: 1;
+  min-width: 0;
+}
+.deep .data-highlight {
+  background: var(--area);
+  color: var(--green);
+}
+@media (max-width: 760px) {
+  .deep {
+    margin-top: 1rem;
+  }
+  .deep .split {
+    display: block;
+  }
+  .deep .pair,
+  .deep .inputs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+  .deep .chapter {
+    padding: 1rem 0;
+    gap: 0.7rem;
+  }
+  .deep :is(td, th) {
+    font-size: clamp(13px, 3.7vw, 16px);
+    padding: 0.52rem 0.14rem;
+  }
+  .deep .graph svg {
+    font-size: 20px;
+  }
+}
+.deep .inputs {
+  min-width: 0;
+  border: 1px solid var(--line);
+}
+.deep td,
+.deep .methods tbody th {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+.deep .methods td:nth-child(3) {
+  white-space: normal;
+}
+.deep .methods td span {
+  white-space: nowrap;
+  display: inline-block;
+  margin-left: 0.35em;
+}
+.deep .methods td span + span:before {
+  content: '· ';
+  color: var(--sub);
+}
+.deep .controls-row button[aria-pressed='true'] {
+  border-color: var(--green);
+  box-shadow: inset 0 -3px var(--green);
+}
+.deep .matrix-grid th {
+  white-space: nowrap;
+}
+.deep thead th,
+.deep .metrics th {
+  word-break: keep-all;
+}
+.deep .graph svg text {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 550px) {
+  .deep .methods :is(td, th) {
+    font-size: 13px;
+  }
+  .deep .methods td span {
+    display: block;
+  }
+  .deep .methods td span + span:before {
+    content: none;
+  }
+}
+.deep figure.graph,
+.deep figure:has(canvas) {
+  margin-inline: 0;
+  max-width: 480px;
+}
+.deep .toggle-points {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.deep .toggle-points input {
+  margin: 0;
+}
+.deep canvas {
+  background: #f5f8fc;
+}
+.deep .norm {
+  table-layout: fixed;
+}
+.deep .norm td {
+  text-align: right;
+  color: inherit;
+}
+.deep .warning h2 {
+  color: var(--caution);
+}
+.deep .chapter span:last-child {
+  font-size: 1rem;
+  white-space: nowrap;
+}
+.deep .methods td span,
+.deep .methods td:last-child,
+.deep .comparison td {
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}

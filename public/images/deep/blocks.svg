@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260" font-family="Pretendard,sans-serif" font-size="23" fill="#213349" text-anchor="middle">
+<rect width="660" height="260" fill="#f5f8fc"/>
+<rect x="45.0" y="37.0" width="96" height="96" fill="#d8e8ff" stroke="#2860c8" stroke-width="2"/>
+<rect x="41.0" y="42.0" width="96" height="96" fill="#d8e8ff" stroke="#2860c8" stroke-width="2"/>
+<rect x="37.0" y="47.0" width="96" height="96" fill="#d8e8ff" stroke="#2860c8" stroke-width="2"/>
+<text x="85" y="187">(3, 32, 32)</text>
+<text x="169" y="101">→</text>
+<rect x="244.0" y="46.0" width="48" height="48" fill="#d8e8ff" stroke="#2860c8" stroke-width="2"/>
+<rect x="240.0" y="51.0" width="48" height="48" fill="#d8e8ff" stroke="#2860c8" stroke-width="2"/>
+<rect x="236.0" y="56.0" width="48" height="48" fill="#d8e8ff" stroke="#2860c8" stroke-width="2"/>
+<rect x="232.0" y="61.0" width="48" height="48" fill="#d8e8ff" stroke="#2860c8" stroke-width="2"/>
+<rect x="228.0" y="66.0" width="48" height="48" fill="#d8e8ff" stroke="#2860c8" stroke-width="2"/>
+<rect x="224.0" y="71.0" width="48" height="48" fill="#d8e8ff" stroke="#2860c8" stroke-width="2"/>
+<text x="248" y="187">(32, 16, 16)</text>
+<text x="332" y="101">→</text>
+<rect x="419.0" y="58.0" width="24" height="24" fill="#d8e8ff" stroke="#2860c8" stroke-width="2"/>
+<rect x="415.0" y="63.0" width="24" height="24" fill="#d8e8ff" stroke="#2860c8" stroke-width="2"/>
+<rect x="411.0" y="68.0" width="24" height="24" fill="#d8e8ff" stroke="#2860c8" stroke-width="2"/>
+<rect x="407.0" y="73.0" width="24" height="24" fill="#d8e8ff" stroke="#2860c8" stroke-width="2"/>
+<rect x="403.0" y="78.0" width="24" height="24" fill="#d8e8ff" stroke="#2860c8" stroke-width="2"/>
+<rect x="399.0" y="83.0" width="24" height="24" fill="#d8e8ff" stroke="#2860c8" stroke-width="2"/>
+<text x="411" y="187">(64, 8, 8)</text>
+<text x="495" y="101">→</text>
+<rect x="588.0" y="64.0" width="12" height="12" fill="#d8e8ff" stroke="#2860c8" stroke-width="2"/>
+<rect x="584.0" y="69.0" width="12" height="12" fill="#d8e8ff" stroke="#2860c8" stroke-width="2"/>
+<rect x="580.0" y="74.0" width="12" height="12" fill="#d8e8ff" stroke="#2860c8" stroke-width="2"/>
+<rect x="576.0" y="79.0" width="12" height="12" fill="#d8e8ff" stroke="#2860c8" stroke-width="2"/>
+<rect x="572.0" y="84.0" width="12" height="12" fill="#d8e8ff" stroke="#2860c8" stroke-width="2"/>
+<rect x="568.0" y="89.0" width="12" height="12" fill="#d8e8ff" stroke="#2860c8" stroke-width="2"/>
+<text x="574" y="187">(128, 4, 4)</text>
+<text x="330" y="236">채널 수 · 높이 · 너비</text>
+</svg>

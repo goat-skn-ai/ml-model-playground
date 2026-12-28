@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 278" font-family="Pretendard,sans-serif" font-size="23" fill="#213349" text-anchor="middle">
+<rect width="660" height="278" fill="#f5f8fc"/>
+<polyline points="100.00,40.00 250.00,40.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="100.00,40.00 250.00,144.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="100.00,40.00 250.00,196.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="100.00,92.00 250.00,40.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="100.00,92.00 250.00,144.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="100.00,92.00 250.00,196.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="100.00,144.00 250.00,40.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="100.00,144.00 250.00,144.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="100.00,144.00 250.00,196.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="100.00,196.00 250.00,40.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="100.00,196.00 250.00,144.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="100.00,196.00 250.00,196.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="250.00,40.00 400.00,40.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="250.00,40.00 400.00,92.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="250.00,40.00 400.00,196.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="250.00,144.00 400.00,40.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="250.00,144.00 400.00,92.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="250.00,144.00 400.00,196.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="250.00,196.00 400.00,40.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="250.00,196.00 400.00,92.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="250.00,196.00 400.00,196.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="400.00,40.00 550.00,40.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="400.00,40.00 550.00,92.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="400.00,40.00 550.00,144.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="400.00,40.00 550.00,196.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="400.00,92.00 550.00,40.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="400.00,92.00 550.00,92.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="400.00,92.00 550.00,144.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="400.00,92.00 550.00,196.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="400.00,196.00 550.00,40.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="400.00,196.00 550.00,92.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="400.00,196.00 550.00,144.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<polyline points="400.00,196.00 550.00,196.00" fill="none" stroke="#a7bdce" stroke-width="2"/>
+<circle cx="100" cy="40" r="15" fill="#087766"/>
+<circle cx="100" cy="92" r="15" fill="#087766"/>
+<circle cx="100" cy="144" r="15" fill="#087766"/>
+<circle cx="100" cy="196" r="15" fill="#087766"/>
+<circle cx="250" cy="40" r="15" fill="#2860c8"/>
+<circle cx="250" cy="92" r="15" fill="#eae4df"/>
+<polyline points="241.00,101.00 259.00,83.00" fill="none" stroke="#c54b05" stroke-width="3"/>
+<polyline points="241.00,83.00 259.00,101.00" fill="none" stroke="#c54b05" stroke-width="3"/>
+<circle cx="250" cy="144" r="15" fill="#2860c8"/>
+<circle cx="250" cy="196" r="15" fill="#2860c8"/>
+<circle cx="400" cy="40" r="15" fill="#2860c8"/>
+<circle cx="400" cy="92" r="15" fill="#2860c8"/>
+<circle cx="400" cy="144" r="15" fill="#eae4df"/>
+<polyline points="391.00,153.00 409.00,135.00" fill="none" stroke="#c54b05" stroke-width="3"/>
+<polyline points="391.00,135.00 409.00,153.00" fill="none" stroke="#c54b05" stroke-width="3"/>
+<circle cx="400" cy="196" r="15" fill="#2860c8"/>
+<circle cx="550" cy="40" r="15" fill="#087766"/>
+<circle cx="550" cy="92" r="15" fill="#087766"/>
+<circle cx="550" cy="144" r="15" fill="#087766"/>
+<circle cx="550" cy="196" r="15" fill="#087766"/>
+<text x="330" y="250">× 표시한 뉴런은 이번 갱신에서 쉽니다</text>
+</svg>

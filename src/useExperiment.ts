@@ -27,7 +27,9 @@ export function save(name: string, value: unknown) {
     return false
   }
 }
+const deepHash = () => /^#\/deep-learning(?:[/?]|$)/.test(location.hash)
 export function jump(id: string) {
+  if (deepHash()) return
   const target = document.getElementById(id)
   if (id === 'settings') target?.querySelector('.controls')?.scrollTo(0, 0)
   if (target) {
@@ -96,7 +98,17 @@ export function useExperiment() {
   }
   let worker: Worker | undefined
   let active: Config
+  // 입력 중 주소를 교체한 뒤 원래 링크를 다시 열어도 설정을 새로 읽는다.
+  let visit = 0
+  const deepRoute = () => deepHash() ? { hash: location.hash, key: ++visit } : null
+  const deep = ref(deepRoute())
   function route() {
+    deep.value = deepRoute()
+    if (deep.value) {
+      window.scrollTo(0, 0)
+      return
+    }
+    if (!worker && phase.value === 'loading') prepare()
     home.value = !Object.hasOwn(models, location.hash.slice(2).split('?')[0])
     if (!home.value) {
       const next = decodeHash(location.hash)
@@ -113,7 +125,7 @@ export function useExperiment() {
   watch(
     c,
     () => {
-      if (!home.value) history.replaceState(null, '', hashFor(c.value))
+      if (!deepHash() && !home.value) history.replaceState(null, '', hashFor(c.value))
     },
     { deep: true },
   )
@@ -255,13 +267,16 @@ export function useExperiment() {
   }
   onMounted(() => {
     window.addEventListener('hashchange', route)
-    requestAnimationFrame(() => requestAnimationFrame(prepare))
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!deepHash() && !worker && phase.value === 'loading') prepare()
+    }))
   })
   onBeforeUnmount(() => {
     worker?.terminate()
     window.removeEventListener('hashchange', route)
   })
   return {
+    deep,
     tuning,
     search,
     searching,

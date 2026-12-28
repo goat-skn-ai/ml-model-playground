@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { closeCounts } from '../domain/paired'
 import { computed } from 'vue'
 import { data } from '../domain/data'
 import { type Config, type Result, type Member, memberNames, fmt, models } from '../domain/model'
@@ -48,9 +49,7 @@ const model = computed(() => models[p.c.model].name)
               {{ models[c.model].name }} {{ t.votes ? (c.voting === 'hard' ? '(Hard)' : '(Soft)') : '' }}
             </th>
             <td>{{ fmt(r.train.accuracy) }}</td>
-            <td>
-              <b>{{ fmt(r.score.accuracy) }}</b>
-            </td>
+            <td>{{ fmt(r.score.accuracy) }}</td>
           </tr>
         </tbody>
       </table>
@@ -70,7 +69,7 @@ const model = computed(() => models[p.c.model].name)
           >Voting은 특정 모델 하나를 고르지 않고 행마다 예측을 합쳤습니다.</template
         ></template
       >
-      <template v-else-if="s.small">이만한 차이로는 어느 쪽이 낫다고 말하기 어렵습니다.</template>
+      <template v-else-if="closeCounts(s.ensembleOnly, s.individualOnly)">이만한 차이로는 어느 쪽이 낫다고 말하기 어렵습니다.</template>
       <template v-else
         >{{ model }}의 {{ label }} 정확도가 {{ r.score.accuracy > s.score ? '높습니다.' : '낮습니다.' }}
         <template v-if="label === '검증'"

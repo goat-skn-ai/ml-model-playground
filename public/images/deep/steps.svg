@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 278" font-family="Pretendard,sans-serif" font-size="23" fill="#213349" text-anchor="middle">
+<rect width="660" height="278" fill="#f5f8fc"/>
+<text x="90" y="53">작게 0.02</text>
+<polyline points="170.00,47.00 633.00,47.00" fill="none" stroke="#bdccdc" stroke-width="3"/>
+<polyline points="400.00,23.00 400.00,71.00" fill="none" stroke="#087766" stroke-width="3"/>
+<circle cx="248" cy="47" r="8" fill="#2860c8"/>
+<circle cx="254.08" cy="47" r="7" fill="#2860c8"/>
+<circle cx="259.91679999999997" cy="47" r="6" fill="#2860c8"/>
+<circle cx="265.520128" cy="47" r="5" fill="#2860c8"/>
+<circle cx="270.89932288" cy="47" r="4" fill="#c54b05"/>
+<text x="90" y="126">알맞게 0.3</text>
+<polyline points="170.00,120.00 633.00,120.00" fill="none" stroke="#bdccdc" stroke-width="3"/>
+<polyline points="400.00,96.00 400.00,144.00" fill="none" stroke="#087766" stroke-width="3"/>
+<circle cx="248" cy="120" r="8" fill="#2860c8"/>
+<circle cx="339.2" cy="120" r="7" fill="#2860c8"/>
+<circle cx="375.68" cy="120" r="6" fill="#2860c8"/>
+<circle cx="390.272" cy="120" r="5" fill="#2860c8"/>
+<circle cx="396.1088" cy="120" r="4" fill="#c54b05"/>
+<text x="90" y="199">크게 1.05</text>
+<polyline points="170.00,193.00 633.00,193.00" fill="none" stroke="#bdccdc" stroke-width="3"/>
+<polyline points="400.00,169.00 400.00,217.00" fill="none" stroke="#087766" stroke-width="3"/>
+<circle cx="248" cy="193" r="8" fill="#2860c8"/>
+<circle cx="567.2" cy="193" r="7" fill="#2860c8"/>
+<circle cx="216.07999999999993" cy="193" r="6" fill="#2860c8"/>
+<circle cx="602.3120000000001" cy="193" r="5" fill="#2860c8"/>
+<circle cx="177.4567999999999" cy="193" r="4" fill="#c54b05"/>
+<text x="330" y="254">파랑 출발 · 초록 최소점 · 주황 네 번 갱신한 위치</text>
+</svg>

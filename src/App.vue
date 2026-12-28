@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch, watchEffect, nextTick } from 'vue'
+import { defineAsyncComponent, h, computed, ref, watch, watchEffect, nextTick } from 'vue'
 import Catalog from './components/Catalog.vue'
 import Lesson from './components/Lesson.vue'
 import DataPreview from './components/DataPreview.vue'
@@ -21,7 +21,18 @@ import { groups } from './domain/catalog'
 import { data, files } from './domain/data'
 import { describe, fmt, models, defaults, link, hashFor, type Run } from './domain/model'
 import { suggest, where } from './domain/interpret'
+const Deep = defineAsyncComponent({
+  loader: () => import('./deep/Deep.vue'),
+  delay: 200,
+  loadingComponent: () => h('p', { role: 'status' }, '딥러닝 화면을 여는 중입니다.'),
+  errorComponent: () =>
+    h('main', { class: 'error', role: 'alert' }, [
+      h('p', '딥러닝 화면을 불러오지 못했습니다. 인터넷 연결을 확인하고 페이지를 새로 고쳐 주세요.'),
+      h('button', { type: 'button', onClick: () => window.location.reload() }, '새로 고침'),
+    ]),
+})
 const {
+  deep,
   tuning,
   search,
   searching,
@@ -54,7 +65,7 @@ watchEffect(() => {
   document.documentElement.style.fontSize = [100, 112.5, 125][scale.value] + '%'
   save('dark', dark.value)
   save('scale', scale.value)
-  document.title = (home.value ? '' : model.value.name + ' · ') + '머신러닝 모델 체험'
+  document.title = deep.value ? '딥러닝 체험' : (home.value ? '' : model.value.name + ' · ') + '머신러닝 모델 체험'
 })
 const probe = ref(0)
 watch(
@@ -123,7 +134,11 @@ function apply() {
 <template>
   <div class="mast">
     <div class="wrap mast-inner">
-      <a href="#/" class="brand"><span class="mark" aria-hidden="true"></span>머신러닝 모델 체험</a>
+      <a :href="deep ? '#/deep-learning' : '#/'" class="brand"><span class="mark" aria-hidden="true"></span>{{ deep ? '딥러닝 체험' : '머신러닝 모델 체험' }}</a>
+      <nav class="sections" aria-label="체험 선택">
+        <a href="#/" :aria-current="!deep ? 'page' : undefined">머신러닝</a> |
+        <a href="#/deep-learning" :aria-current="deep ? 'page' : undefined">딥러닝</a>
+      </nav>
       <div class="tools">
         <select aria-label="글자 크기" v-model.number="scale">
           <option :value="0">기본 글자</option>
@@ -131,12 +146,17 @@ function apply() {
           <option :value="2">가장 크게</option>
         </select>
         <button @click="dark = !dark">{{ dark ? '밝은 화면' : '어두운 화면' }}</button>
-        <Glossary />
-        <button @click="open('history')">실행 기록</button>
+        <span id="deep-tools" v-if="deep"></span>
+        <template v-else>
+          <Glossary />
+          <button @click="open('history')">실행 기록</button>
+        </template>
       </div>
     </div>
   </div>
   <div class="wrap">
+    <Deep v-if="deep" :hash="deep.hash" :key="deep.key" />
+    <template v-else>
     <div class="engine" role="status" :class="{ error: phase === 'error' }">
       <span :class="phase">{{ status }}</span>
       <button class="link" v-if="phase === 'error' || phase === 'stopped'" @click="prepare">
@@ -323,13 +343,14 @@ function apply() {
         </div>
       </main>
     </div>
+    </template>
     <footer>
-      머신러닝 모델 체험 <a href="./fonts/Pretendard-OFL.txt">Pretendard 이용 조건</a>
+      {{ deep ? '딥러닝 체험' : '머신러닝 모델 체험' }} <a href="./fonts/Pretendard-OFL.txt">Pretendard 이용 조건</a>
       <a href="./fonts/D2Coding-OFL.txt">D2Coding 이용 조건</a>
       <a href="./THIRD_PARTY.txt">데이터와 라이브러리 이용 조건</a>
     </footer>
   </div>
-  <dialog ref="popup" :aria-label="panel === 'code' ? '파이썬 코드' : '실행 기록'">
+  <dialog v-if="!deep" ref="popup" :aria-label="panel === 'code' ? '파이썬 코드' : '실행 기록'">
     <header>
       <h2>{{ panel === 'code' ? '파이썬 코드' : '실행 기록' }}</h2>
       <button @click="popup?.close()">닫기</button>

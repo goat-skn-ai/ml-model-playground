@@ -1377,3 +1377,16 @@ footer {
     display: none;
   }
 }
+
+.mast .sections {
+  position: static;
+  gap: .6rem;
+  padding: 0;
+  background: transparent;
+  color: var(--edge);
+  border: none;
+  width: auto;
+}
+.sections a {color: var(--sub);text-decoration:none}
+.sections a[aria-current] {color:var(--green);font-weight:750;text-decoration:underline;text-underline-offset:.35em}
+#deep-tools {display:contents}
