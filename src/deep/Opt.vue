@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { vPlot } from './measure'
 import { computed } from 'vue'
 import Chart from './Chart.vue'
-import { format as f } from './settings'
+import { format as f, minus } from './settings'
 import type { Trace } from './train'
 const p = defineProps<{ trace: Trace }>()
 const scalar = computed(() => p.trace.path[0].length === 1)
@@ -34,6 +35,8 @@ const reading = computed(() => {
       '입니다.'
     )
   if (end > l[0]) return text + '처음보다 커졌습니다. 학습률이 너무 클 수 있습니다. 낮춰 보세요.'
+  if (scalar.value && l.length === 2)
+    return text + '한 번 갱신해 w가 −5에서 ' + f(w[1]) + '로 바뀌었습니다.'
   if (scalar.value && end === l[0]) return text + '−5와 11 사이를 오가며 최소점에 가까워지지 않습니다.'
   const changes = w.filter((v, i) => i && (v - 3) * (w[i - 1] - 3) < 0).length
   const hit = l.findIndex((v) => v < 0.01)
@@ -62,7 +65,7 @@ const reading = computed(() => {
     <template v-if="scalar">
       <figure class="graph">
         <figcaption>포물선 위의 이동 · 가로축 w, 세로축 손실</figcaption>
-        <svg viewBox="0 0 560 260" role="img" aria-label="시작 네모에서 마지막 원까지의 이동">
+        <svg v-plot viewBox="0 0 560 260" role="img" aria-label="시작 네모에서 마지막 원까지의 이동">
           <polyline :points="curve" fill="none" stroke="var(--sub)" stroke-width="2" />
           <rect x="97" y="85" width="14" height="14" fill="var(--c0)" />
           <template v-for="(w, i) in positions" :key="i">
@@ -82,7 +85,7 @@ const reading = computed(() => {
             </g>
           </template>
           <text v-for="v in [-7, -5, 3, 11, 13]" :key="v" :x="point(v)[0]" y="241" text-anchor="middle">
-            {{ v }}
+            {{ minus(v) }}
           </text>
         </svg>
         <small
@@ -103,7 +106,7 @@ const reading = computed(() => {
         :key="i"
         :title="i === 3 ? '편향' : '가중치 ' + (i + 1)"
         :series="[trace.path.map((row) => row[i]), trace.path.map(() => target)]"
-        :labels="['학습한 값', '데이터를 만든 값 ' + target]"
+        :labels="['학습한 값', '데이터를 만든 값 ' + minus(target)]"
     /></template>
   </div>
   <Chart title="손실" log :series="[trace.losses]" :labels="[trace.method]" />

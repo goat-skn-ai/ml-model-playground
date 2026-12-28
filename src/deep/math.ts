@@ -37,7 +37,7 @@ export function updater(method: string, n: number, lr: number, wd = 0, single = 
     a = new Store(n),
     b = new Store(n)
   let t = 0
-  return (w: Float32Array | number[], g: ArrayLike<number>) => {
+  const update = (w: Float32Array | number[], g: ArrayLike<number>) => {
     t++
     const m = 1 - 0.9 ** t,
       v = 1 - 0.999 ** t
@@ -70,7 +70,16 @@ export function updater(method: string, n: number, lr: number, wd = 0, single = 
       w[i] -= method === 'Adam' ? f(step) : lr * step
     }
   }
+  return Object.assign(update, {
+    snapshot: () => ({ a: a.slice(), b: b.slice(), t }),
+    restore: (state: { a: ArrayLike<number>; b: ArrayLike<number>; t: number }) => {
+      a.set(state.a)
+      b.set(state.b)
+      t = state.t
+    },
+  })
 }
+
 export const relu = (x: number) => Math.max(0, x)
 export const reluGrad = (x: number) => (x > 0 ? 1 : 0)
 export class Linear {

@@ -28,7 +28,7 @@ const rules = [
 ]
 </script>
 <template>
-  <section>
+  <section class="wide">
     <h2>다섯 방법 함께 보기</h2>
     <div class="controls-row">
       <button

@@ -1,25 +1,13 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef, watch, onUnmounted } from 'vue'
+import { record } from './records'
 import { closeCounts } from '../domain/paired'
-import {
-  settings,
-  keys,
-  names,
-  url,
-  drops,
-  widths,
-  decays,
-  format as f,
-  type Settings,
-} from './settings'
-import { methods } from './math'
+import { settings, keys, names, url, format as f, type Settings } from './settings'
+
 import { python } from './code'
 import type { Training, Trace } from './train'
 import Chart from './Chart.vue'
-import Boundary from './Boundary.vue'
-import Opt from './Opt.vue'
-import Together from './Together.vue'
-import More from './More.vue'
+import Layout from './Layout.vue'
 import Copy from './Copy.vue'
 const props = defineProps<{ reg: boolean; hash: string }>()
 defineEmits(['history'])
@@ -85,7 +73,9 @@ function start() {
   stop()
   notice.value = ''
   progress.value = seconds.value = 0
-  const w = (worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }))
+  const w = (worker = reg
+    ? new Worker(new URL('./regularize.worker.ts', import.meta.url), { type: 'module' })
+    : new Worker(new URL('./optimize.worker.ts', import.meta.url), { type: 'module' }))
   busy.value = true
   w.onerror = () => {
     stop()
@@ -128,10 +118,7 @@ function start() {
       correct: t?.correct ?? [],
     }
     try {
-      const records: Run[] = JSON.parse(localStorage.getItem('ml1:deep-runs') || '[]')
-      previous.value = records.find(canCompare)
-      // 08은 마지막 값과 식 하나의 이동 경로만 남긴다. 09는 점과 가중치를 저장하지 않는다.
-      localStorage.setItem('ml1:deep-runs', JSON.stringify([current.value, ...records].slice(0, 50)))
+      previous.value = record(current.value, canCompare)
     } catch {
       notice.value = '이 브라우저에 기록을 저장하지 못했습니다.'
     }
@@ -241,232 +228,89 @@ const reading = computed(() => {
 })
 </script>
 <template>
-  <section>
-    <h2>알아보기</h2>
-    <div class="split">
-      <div v-if="reg">
-        <p>
-          정규화는 학습하기 쉽게 값의 범위를 맞추는 일입니다. 규제는 학습한 사례에 지나치게 맞추는
-          과적합을 줄이는 방법입니다.
-        </p>
-        <p>
-          Dropout은 학습 중 일부 뉴런을 무작위로 쉬게 합니다. 남은 출력은 1 ÷ (1 − 비율)배로 키웁니다.
-          평가할 때는 모두 사용합니다.
-        </p>
+  <slot name="intro" :c="c" :busy="busy" :reset="reset" /><Layout
+    ><template #controls>
+      <fieldset class="inputs" :disabled="busy">
+        <slot name="controls" :c="c" :normalized="normalized" />
+      </fieldset>
+      <div class="controls-row">
+        <button v-if="!busy" class="primary" @click="start">학습 시작</button
+        ><template v-else
+          ><button @click="stop">학습 멈춤</button
+          ><progress :max="c.epochs" :value="reg ? progress : undefined" /><span
+            ><template v-if="reg">{{ progress }} / {{ c.epochs }} · </template>
+            {{ progress ? '약 ' + seconds + '초 남음' : '계산 중' }}</span
+          ></template
+        ><button :disabled="busy" @click="reset(c.problem)">처음 설정으로</button
+        ><a :href="link">현재 설정 링크</a>
       </div>
-      <div v-else>
-        <p>
-          손실은 예측이 정답에서 얼마나 벗어났는지 나타냅니다. 최적화 함수는 손실을 줄이기 위해 어떤
-          방향으로 얼마나 움직일지 정합니다.
-        </p>
-        <p>
-          기본 경사 하강법(SGD)은 기울기의 반대 방향으로 움직입니다. 학습률이 크면 한 번에 멀리 가지만
-          최소점을 지나칠 수도 있습니다.
-        </p>
-      </div>
-      <figure>
-        <img
-          :src="'./images/deep/' + (reg ? 'dropout' : 'steps') + '.svg'"
-          :alt="reg ? '두 은닉층에서 일부 뉴런이 쉬는 모습' : '학습률별로 같은 출발점에서 이동한 위치'"
-        />
-      </figure>
-    </div>
-    <figure v-if="reg">
-      <img
-        :src="'./images/deep/boundaries.svg'"
-        alt="같은 학습점에 맞춘 매끄러운 경계와 개별 점에 맞춰 구불거리는 경계"
+      <p role="status">{{ notice }}</p>
+    </template>
+    <section v-if="!current">
+      <h2>결과</h2>
+      학습 시작을 누르면 손실 곡선과 마지막 값이 나타납니다.
+    </section>
+    <section v-else id="deep-result">
+      <h2>결과</h2>
+      <p class="warning" v-if="link !== current.url">아래 결과는 이전 설정으로 실행한 값입니다.</p>
+      <small>{{ current.title }}</small>
+      <slot
+        name="result"
+        :training="training"
+        :trace="trace"
+        :labels="labels"
+        :reading="training ? reading : null"
       />
-      <figcaption>이해를 돕기 위해 그린 그림입니다.</figcaption>
-    </figure>
-  </section>
-  <section v-if="reg">
-    <h2>데이터 · 반달 모양 점 600개</h2>
-    <p>
-      종류별 비율을 맞춰 학습 80개와 검증 520개로 나눴습니다. 적은 데이터에 큰 모델을 쓰면 사례를 외우기
-      쉬워 과적합이 잘 보입니다. 두 입력은 학습점의 평균을 빼고 표준편차로 나눴습니다.
-    </p>
-    <Boundary />
-    <p>
-      입력 2개 → 은닉층 두 개 → 출력 2개 순입니다. 각 은닉층에서 음수를 0으로 바꾸는 ReLU와 Dropout을
-      적용합니다. Adam으로 학습률 0.01을 사용하며 에폭마다 80개를 한 번에 학습합니다.
-    </p>
-  </section>
-  <section v-else>
-    <h2>문제 고르기</h2>
-    <div class="controls-row">
-      <button
-        v-for="(label, key) in { scalar: '식 하나의 최소점 찾기', linear: '점 200개로 회귀 학습하기' }"
-        :key="key"
-        :disabled="busy"
-        :aria-pressed="c.problem === key"
-        @click="reset(key)"
+    </section>
+    <section v-if="current" id="prior">
+      <h2>전후 비교</h2>
+      <template v-if="previous"
+        ><p>
+          {{
+            changed.map((k) => names[k] + ' ' + previous!.c[k] + ' → ' + current!.c[k]).join(' · ') ||
+            '설정이 같아 결과도 같습니다.'
+          }}
+        </p>
+        <p v-if="changed.length > 1">여러 값을 함께 바꿔 어느 것 때문인지 나눌 수 없습니다.</p>
+        <div class="pair">
+          <Chart
+            :title="reg ? '검증 손실' : '손실'"
+            :log="!reg"
+            :axis="reg ? '에폭' : '갱신 횟수'"
+            :start="reg ? 1 : 0"
+            :labels="['전', '후']"
+            :series="[previous.loss, current.loss]"
+          />
+          <Chart
+            v-if="previous.positions && current.positions"
+            title="갱신에 따른 w의 위치"
+            :series="[previous.positions, current.positions]"
+            :labels="['전', '후']"
+          />
+          <table class="comparison">
+            <thead>
+              <tr>
+                <th>지표</th>
+                <th>전</th>
+                <th>후</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="(name, i) in comparisonLabels" :key="name">
+                <th>{{ name }}</th>
+                <td v-for="r in [previous, current]" :key="r.id">
+                  {{ comparisonValue(r, i) }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>{{ reg ? paired : optReading }}</p></template
       >
-        {{ label }}
-      </button>
-    </div>
-    <p>
-      {{
-        c.problem === 'scalar'
-          ? 'L(w) = (w − 3)²에서 w를 −5로 놓고 시작합니다. 손실이 가장 작은 위치는 3입니다.'
-          : '입력 3개에 각각 2, −1, 0.5를 곱해 더하고 편향 0.3과 작은 잡음을 더한 점입니다. 200개의 오차 제곱을 평균 낸 손실(MSE)을 줄입니다.'
-      }}
-    </p>
-  </section>
-  <section>
-    <h2>값 바꾸기</h2>
-    <fieldset class="inputs" :disabled="busy">
-      <template v-if="reg">
-        <label
-          >Dropout 비율<select id="dropout" v-model.number="c.dropout">
-            <option v-for="v in drops" :key="v">{{ v }}</option>
-          </select></label
-        >
-        <label
-          >weight decay · 가중치 규제<select id="decay" v-model.number="c.decay">
-            <option v-for="v in decays" :key="v">{{ v }}</option>
-          </select></label
-        >
-        <label
-          >은닉층마다 쓸 뉴런 수<select id="hidden" v-model.number="c.hidden">
-            <option v-for="v in widths" :key="v">{{ v }}</option>
-          </select></label
-        >
-        <label
-          >에폭 수<select id="epochs" v-model.number="c.epochs">
-            <option v-for="i in 16" :key="i">{{ i * 50 }}</option>
-          </select></label
-        >
-      </template>
-      <template v-else
-        ><label
-          >방법<select id="method" v-model="c.method">
-            <option v-for="m in methods" :key="m">{{ m }}</option>
-          </select></label
-        >
-        <label
-          >갱신 횟수 (1~100)<input
-            id="steps"
-            @change="c = normalized"
-            type="number"
-            min="1"
-            max="100"
-            v-model.number="c.steps"
-        /></label>
-        <label
-          >학습률 (0.01~1.20)<input
-            id="lr"
-            @change="c = normalized"
-            type="number"
-            min=".01"
-            max="1.2"
-            step=".01"
-            v-model.number="c.lr"
-        /></label>
-        <label
-          >학습률 조절<input type="range" min=".01" max="1.2" step=".01" v-model.number="c.lr" /></label
-      ></template>
-    </fieldset>
-    <div class="controls-row">
-      <button v-if="!busy" class="primary" @click="start">학습 시작</button
-      ><template v-else
-        ><button @click="stop">학습 멈춤</button><progress :max="c.epochs" :value="progress" /><span
-          >{{ progress }} / {{ c.epochs }} ·
-          {{ progress ? '약 ' + seconds + '초 남음' : '계산 중' }}</span
-        ></template
-      ><button :disabled="busy" @click="reset(c.problem)">처음 설정으로</button
-      ><a :href="link">현재 설정 링크</a>
-    </div>
-    <p role="status">{{ notice }}</p>
-  </section>
-  <section v-if="current" id="deep-result">
-    <h2>결과</h2>
-    <p class="warning" v-if="link !== current.url">아래 결과는 이전 설정으로 실행한 값입니다.</p>
-    <small>{{ current.title }}</small>
-    <template v-if="training"
-      ><table class="metrics">
-        <thead>
-          <tr>
-            <th>시점</th>
-            <th>에폭</th>
-            <th v-for="l in labels.slice(0, 4)" :key="l">{{ l }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="(i, j) in [training.best, training.history.length - 1]" :key="j">
-            <th>{{ j ? '마지막' : '검증 손실 최저' }}</th>
-            <td>{{ i + 1 }}</td>
-            <td v-for="(v, k) in training.history[i]" :key="k">{{ f(v) }}</td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="notice">{{ reading }}</p>
-      <div class="pair">
-        <Chart
-          title="손실 · 원은 검증 최저점"
-          :start="1"
-          axis="에폭"
-          :mark="training.best"
-          :labels="['학습', '검증']"
-          :series="[0, 2].map((i) => training!.history.map((row) => row[i]))"
-        /><Boundary :grid="training.grid" />
-      </div>
-      <p>
-        시드 42 한 번의 결과입니다. 시드가 달라지면 값도 달라질 수 있습니다. 검증 손실로 고른 설정의 최종
-        성능은 따로 남겨 둔 테스트 데이터로 확인해야 합니다. 이 화면에는 테스트 데이터가 없습니다.
-      </p></template
-    >
-    <Opt v-if="trace" :trace="trace" />
-  </section>
-  <section v-if="current" id="prior">
-    <h2>전후 비교</h2>
-    <template v-if="previous"
-      ><p>
-        {{
-          changed.map((k) => names[k] + ' ' + previous!.c[k] + ' → ' + current!.c[k]).join(' · ') ||
-          '설정이 같아 결과도 같습니다.'
-        }}
-      </p>
-      <p v-if="changed.length > 1">여러 값을 함께 바꿔 어느 것 때문인지 나눌 수 없습니다.</p>
-      <div class="pair">
-        <Chart
-          :title="reg ? '검증 손실' : '손실'"
-          :log="!reg"
-          :axis="reg ? '에폭' : '갱신 횟수'"
-          :start="reg ? 1 : 0"
-          :labels="['전', '후']"
-          :series="[previous.loss, current.loss]"
-        />
-        <Chart
-          v-if="previous.positions && current.positions"
-          title="갱신에 따른 w의 위치"
-          :series="[previous.positions, current.positions]"
-          :labels="['전', '후']"
-        />
-        <table class="comparison">
-          <thead>
-            <tr>
-              <th>지표</th>
-              <th>전</th>
-              <th>후</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="(name, i) in comparisonLabels" :key="name">
-              <th>{{ name }}</th>
-              <td v-for="r in [previous, current]" :key="r.id">
-                {{ comparisonValue(r, i) }}
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p>{{ reg ? paired : optReading }}</p></template
-    >
-    <p v-else>같은 문제를 한 번 더 학습하면 이전 결과와 비교합니다.</p>
-    <button @click="$emit('history')">실행 기록에서 고르기</button>
-  </section>
-  <Together v-if="trace" :trace="trace" :groups="groups" />
-  <More v-if="reg" />
+      <p v-else>같은 문제를 한 번 더 학습하면 이전 결과와 비교합니다.</p>
+      <button @click="$emit('history')">실행 기록에서 고르기</button>
+    </section> </Layout
+  ><slot name="more" :trace="trace" :groups="groups" />
   <details>
     <summary>PyTorch 코드 보기</summary>
     <p v-if="reg">Dropout을 쓰면 컴퓨터의 CPU 종류에 따라 결과가 조금 달라질 수 있습니다.</p>

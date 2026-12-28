@@ -10,7 +10,7 @@
 
 ## 딥러닝 체험
 
-위쪽 딥러닝 메뉴에서 08 최적화 함수와 09 정규화·과적합을 실험합니다. 두 단원은 브라우저에서 직접 학습하며 PyTorch 코드를 복사할 수 있습니다. 14 CIFAR-10은 저장된 학습 결과를 읽는 예시입니다.
+01 퍼셉트론·XOR부터 11 신경망·CNN 복습까지 값을 바꾸며 결과를 확인합니다. 04 출력층, 06 미분·기울기, 07 오차역전파, 08 최적화 함수, 09 정규화·과적합, 10 저장·복원에서는 직접 학습하고 이전 결과와 비교할 수 있습니다. 01은 NumPy, 나머지 체험은 PyTorch 코드를 제공합니다. 14 CIFAR-10은 저장된 학습 결과를 읽는 예시입니다.
 
 ## 개발
 
@@ -25,7 +25,7 @@ npm run build
 
 ## 데이터 출처
 
-딥러닝 회귀 예시는 시드 42로 직접 만든 점 200개, 반달 분류는 scikit-learn의 [make_moons](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html)로 만든 점 600개를 씁니다. 데이터와 비교 기준은 `tests/torch_reference.py`로 다시 만들 수 있습니다. CIFAR-10 예시는 직접 그린 그림과 실행 통계만 제공합니다.
+04 분류는 아래 유방암과 붓꽃 데이터를 학습용과 테스트용으로 나눠 표준화합니다. 04·06과 08·10 회귀 예시는 시드 42로 직접 만든 점을 각각 100개와 200개, 반달 분류는 scikit-learn의 [make_moons](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html)로 만든 점 600개를 씁니다. 데이터와 비교 기준은 `tests/torch_reference.py`로 다시 만들 수 있습니다. CIFAR-10 예시는 직접 그린 그림과 실행 통계만 제공합니다.
 
 | 데이터 | 출처와 이용 조건 |
 |---|---|

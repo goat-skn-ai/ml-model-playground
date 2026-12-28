@@ -1,7 +1,16 @@
 import { methods } from './math'
 export const units = {
+  perceptron: '01 퍼셉트론·XOR',
+  activation: '02 활성화 함수',
+  tensor: '03 Tensor·배열 연산',
+  'output-layer': '04 출력층',
+  loss: '05 손실함수',
+  gradient: '06 미분·기울기',
+  backpropagation: '07 오차역전파',
   optimizer: '08 최적화 함수',
   regularization: '09 정규화·과적합',
+  'save-load': '10 저장·복원',
+  review: '11 신경망·CNN 복습',
   cifar10: '14 CIFAR-10 예시',
 }
 export type Unit = keyof typeof units
@@ -59,14 +68,20 @@ export const power = (exponent: number) =>
     .split('')
     .map((c) => (c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)]))
     .join('')
+// 화면에서만 수학 기호를 쓰고 복사용 코드는 원래 숫자 표기를 유지한다.
+export const minus = (value: number | string) => String(value).replaceAll('-', '−')
+export function factor(value: number | string) {
+  const text = minus(value)
+  return text.startsWith('−') ? '(' + text + ')' : text
+}
 export function format(n: number) {
   if (!Number.isFinite(n)) return '계산 범위 초과'
   if (n === 0) return '0'
   const value = Math.abs(n)
   if (value >= 1e6) {
     const [base, exponent] = n.toExponential(2).split('e')
-    return base + ' × ' + power(Number(exponent))
+    return minus(base) + ' × ' + power(Number(exponent))
   }
   if (value < 1e-6) return n < 0 ? '−0.000001보다 큼' : '0.000001보다 작음'
-  return n.toFixed(value < 0.0001 ? 6 : 4)
+  return minus(n.toFixed(value < 0.0001 ? 6 : 4))
 }
