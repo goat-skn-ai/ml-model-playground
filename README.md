@@ -10,7 +10,7 @@
 
 ## 딥러닝 체험
 
-01 퍼셉트론·XOR부터 11 신경망·CNN 복습까지 값을 바꾸며 결과를 확인합니다. 04 출력층, 06 미분·기울기, 07 오차역전파, 08 최적화 함수, 09 정규화·과적합, 10 저장·복원에서는 직접 학습하고 이전 결과와 비교할 수 있습니다. 01은 NumPy, 나머지 체험은 PyTorch 코드를 제공합니다. 14 CIFAR-10은 저장된 학습 결과를 읽는 예시입니다.
+01 퍼셉트론·XOR부터 13 FashionMNIST까지 값을 바꾸며 결과를 확인합니다. 04 출력층, 06 미분·기울기, 07 오차역전파, 08 최적화 함수, 09 정규화·과적합, 10 저장·복원, 13 FashionMNIST에서는 직접 학습하고 이전 결과와 비교할 수 있습니다. 01은 NumPy, 나머지 체험은 PyTorch 코드를 제공합니다. 14 CIFAR-10은 저장된 학습 결과를 읽는 예시입니다.
 
 ## 개발
 
@@ -24,6 +24,8 @@ npm run build
 ~~~
 
 ## 데이터 출처
+
+12에서는 합성곱과 최대 풀링을 계산합니다. 13은 [Fashion-MNIST, Zalando SE](https://github.com/zalandoresearch/fashion-mnist)의 이미지 2,000장과 정답을 단원을 열 때만 받습니다. [MIT 이용 조건 전문](public/images/deep/fashion/LICENSE.txt)을 함께 제공합니다. 원본 gzip 파일 네 개가 담긴 폴더를 인수로 주면 `python tests/cnn_reference.py <폴더>`로 압축 데이터와 12·13의 PyTorch 기준값을 다시 만듭니다. Python 환경에 torch, NumPy, scikit-learn이 필요합니다.
 
 04 분류는 아래 유방암과 붓꽃 데이터를 학습용과 테스트용으로 나눠 표준화합니다. 04·06과 08·10 회귀 예시는 시드 42로 직접 만든 점을 각각 100개와 200개, 반달 분류는 scikit-learn의 [make_moons](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html)로 만든 점 600개를 씁니다. 데이터와 비교 기준은 `tests/torch_reference.py`로 다시 만들 수 있습니다. CIFAR-10 예시는 직접 그린 그림과 실행 통계만 제공합니다.
 

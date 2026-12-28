@@ -14,6 +14,8 @@ const pages = {
   loss: defineAsyncComponent(() => import('./Loss.vue')),
   optimizer: defineAsyncComponent(() => import('./Optimizer.vue')),
   regularization: defineAsyncComponent(() => import('./Regularization.vue')),
+  convolution: defineAsyncComponent(() => import('./Convolution.vue')),
+  'fashion-mnist': defineAsyncComponent(() => import('./Fashion.vue')),
   cifar10: defineAsyncComponent(() => import('./Cifar.vue')),
 }
 import { format } from './settings'
@@ -62,6 +64,7 @@ const runs = computed(() => {
             'output-layer',
             'optimizer',
             'regularization',
+            'fashion-mnist',
           ].includes(unit)
             ? { hash, onHistory: () => open(true) }
             : {}
@@ -101,6 +104,8 @@ const runs = computed(() => {
                 review: '한 번의 학습을 복습하고 이미지의 모양을 따라갑니다.',
                 optimizer: '학습률과 갱신 방법을 바꿔 최소점으로 가는 길을 비교합니다.',
                 regularization: '반달 모양 점을 나누며 학습과 검증 결과를 비교합니다.',
+                convolution: '커널을 옮기며 특징 지도의 각 칸이 어떻게 채워지는지 살펴봅니다.',
+                'fashion-mnist': '옷과 가방 등 열 가지를 구분하도록 합성곱 신경망을 학습합니다.',
                 cifar10: '작은 컬러 이미지를 분류하는 과정과 저장된 결과를 봅니다.',
               }[id]
             }}

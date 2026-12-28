@@ -11,6 +11,8 @@ export const units = {
   regularization: '09 정규화·과적합',
   'save-load': '10 저장·복원',
   review: '11 신경망·CNN 복습',
+  convolution: '12 합성곱·풀링',
+  'fashion-mnist': '13 FashionMNIST',
   cifar10: '14 CIFAR-10 예시',
 }
 export type Unit = keyof typeof units

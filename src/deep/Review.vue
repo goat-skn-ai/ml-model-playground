@@ -157,7 +157,7 @@ with torch.no_grad():
       <p>
         3 × 3 합성곱은 가장자리에 한 칸씩 0을 채우고 한 칸씩 이동합니다. ReLU는 음수를 0으로 바꿉니다.
         최대 풀링은 2 × 2 영역에서 가장 큰 값을 뽑고 두 칸씩 이동합니다. 합성곱을 어떻게 계산하는지는
-        12에서 배웁니다.
+        <a href="#/deep-learning/convolution">12에서 배웁니다.</a>
       </p></template
     >
     <template #more
