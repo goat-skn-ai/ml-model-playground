@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">DecisionTreeClassifier</title>
+  <desc id="desc">날개 길이가 206mm를 넘으면 젠투, 206mm 이하면 아델리로 예측하는 예시입니다.</desc>
+  <rect width="480" height="300" fill="white"/>
+  <g font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, Noto Sans CJK KR, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <text x="240" y="34" text-anchor="middle" font-size="23" font-weight="700" fill="#162F49">DecisionTreeClassifier</text>
+  <rect x="133" y="56" width="214" height="47" rx="23.5" fill="#F2F7FB" stroke="#162F49" stroke-width="2.5"/>
+  <text x="240" y="87" text-anchor="middle" font-size="21" font-weight="650" fill="#162F49">날개 길이 &gt; 206mm?</text>
+  <path d="M240 104 V122 H119 V159" stroke="#1F61CC" stroke-width="3" fill="none"/>
+  <path d="M240 122 H361 V159" stroke="#D54C1D" stroke-width="3" fill="none"/>
+  <path d="M111 150 L119 159 L127 150" stroke="#1F61CC" stroke-width="3" fill="none"/>
+  <path d="M353 150 L361 159 L369 150" stroke="#D54C1D" stroke-width="3" fill="none"/>
+  <text x="152" y="149" text-anchor="middle" font-size="18" font-weight="650" fill="#1F61CC">예</text>
+  <text x="308" y="149" text-anchor="middle" font-size="18" font-weight="650" fill="#D54C1D">아니요</text>
+  <g transform="translate(119 206)" fill="#1F61CC"><path d="M-16 -15 Q-17 -36 0 -36 Q17 -36 16 -15 Q38 5 31 19 L19 8 Q21 37 0 37 Q-21 37 -19 8 L-31 19 Q-38 5 -16 -15Z"/><ellipse cy="11" rx="14" ry="22" fill="white"/><circle cx="-7" cy="-22" r="3" fill="white"/><circle cx="7" cy="-22" r="3" fill="white"/><path fill="#FCAE39" d="M-6 -17H6L0 -11Z M-2 34H-13L-17 39H-2Z M2 34H13L17 39H2Z"/></g>
+  <g transform="translate(361 206)" fill="#D54C1D"><path d="M-16 -15 Q-17 -36 0 -36 Q17 -36 16 -15 Q38 5 31 19 L19 8 Q21 37 0 37 Q-21 37 -19 8 L-31 19 Q-38 5 -16 -15Z"/><ellipse cy="11" rx="14" ry="22" fill="white"/><circle cx="-7" cy="-22" r="3" fill="white"/><circle cx="7" cy="-22" r="3" fill="white"/><path fill="#FCAE39" d="M-6 -17H6L0 -11Z M-2 34H-13L-17 39H-2Z M2 34H13L17 39H2Z"/></g>
+  <text x="119" y="275" text-anchor="middle" font-size="21" font-weight="700" fill="#1F61CC">젠투</text>
+  <text x="361" y="275" text-anchor="middle" font-size="21" font-weight="700" fill="#D54C1D">아델리</text>
+  </g>
+</svg>

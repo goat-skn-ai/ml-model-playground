@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300"
+ viewBox="0 0 480 300" font-family="Pretendard,sans-serif" font-size="18"
+ fill="#14233B" text-anchor="middle"><title>이웃 세 마리의 평균 몸무게</title>
+ <rect width="480" height="300" fill="white"/>
+ <text x="240" y="34" font-size="22" font-weight="700">이웃 세 마리의 평균 몸무게</text>
+ <path d="M40 190H440M220.5 60V197" stroke="#63758a" stroke-dasharray="5 3"/><circle cx="45" cy="170.25" r="6" fill="#677689"/><text x="45" y="156.25" fill="#677689">3300g</text><text x="45" y="215" fill="#14233B">188</text><circle cx="153" cy="158.0" r="6" fill="#1F55B5"/><text x="134" y="144.0" fill="#1F55B5">3800g</text><text x="153" y="215" fill="#14233B">196</text><circle cx="207" cy="144.0" r="6" fill="#1F55B5"/><text x="188" y="122.0" fill="#1F55B5">4000g</text><text x="207" y="215" fill="#14233B">200</text><circle cx="261" cy="130.0" r="6" fill="#1F55B5"/><text x="261" y="116.0" fill="#1F55B5">4200g</text><text x="261" y="215" fill="#14233B">204</text><circle cx="423" cy="84.50000000000001" r="6" fill="#677689"/><text x="423" y="70.50000000000001" fill="#677689">5100g</text><text x="423" y="215" fill="#14233B">216</text><text x="240" y="248" fill="#14233B">새 펭귄 201mm · 날개 길이가 가까운 세 마리</text><text x="240" y="279" fill="#00705E">(3800 + 4000 + 4200) ÷ 3 = 4000g</text></svg>

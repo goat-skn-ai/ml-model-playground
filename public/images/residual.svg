@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300"
+ viewBox="0 0 480 300" font-family="Pretendard,sans-serif" font-size="18"
+ fill="#14233B" text-anchor="middle"><title>잔차 = 실제값 − 예측값</title>
+ <rect width="480" height="300" fill="white"/>
+ <text x="240" y="34" font-size="22" font-weight="700">잔차 = 실제값 − 예측값</text>
+ <path d="M240 60V250" stroke="#8393a8" stroke-width="2"/><path d="M240 87H100" stroke="#A33F00" stroke-width="7"/><circle cx="100" cy="87" r="7" fill="#A33F00"/><text x="326" y="93" fill="#A33F00">20 − 40 = -20</text><path d="M240 158H240" stroke="#00705E" stroke-width="7"/><circle cx="240" cy="158" r="7" fill="#00705E"/><text x="150" y="164" fill="#00705E">50 − 50 = 0</text><path d="M240 229H380" stroke="#00705E" stroke-width="7"/><circle cx="380" cy="229" r="7" fill="#00705E"/><text x="150" y="235" fill="#00705E">80 − 60 = 20</text><text x="115" y="281" fill="#14233B">크게 예측</text><text x="240" y="281" fill="#14233B">0</text><text x="365" y="281" fill="#14233B">작게 예측</text></svg>

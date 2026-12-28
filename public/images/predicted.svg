@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300"
+ viewBox="0 0 480 300" font-family="Pretendard,sans-serif" font-size="18"
+ fill="#14233B" text-anchor="middle"><title>좌표 읽기 · (실제값, 예측값)</title>
+ <rect width="480" height="300" fill="white"/>
+ <text x="240" y="34" font-size="22" font-weight="700">좌표 읽기 · (실제값, 예측값)</text>
+ <path d="M87 64V242H410M87 242L407 62" fill="none" stroke="#546583" stroke-width="2"/><path d="M151.0 170.0V206.0" stroke="#D85808" stroke-width="3"/><circle cx="151.0" cy="170.0" r="6" fill="#2860C8"/><text x="151.0" y="146.0" fill="#14233B">(20, 40)</text><path d="M247.0 152.0V152.0" stroke="#D85808" stroke-width="3"/><circle cx="247.0" cy="152.0" r="6" fill="#2860C8"/><text x="229.0" y="128.0" fill="#14233B">(50, 50)</text><path d="M343.0 134.0V98.0" stroke="#D85808" stroke-width="3"/><circle cx="343.0" cy="134.0" r="6" fill="#2860C8"/><text x="343.0" y="162.0" fill="#14233B">(80, 60)</text><text x="47" y="67" fill="#14233B">예측값</text><text x="377" y="277" fill="#14233B">실제값</text><text x="163" y="277" fill="#14233B">주황 선은 오차의 크기</text></svg>

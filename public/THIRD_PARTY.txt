@@ -1,0 +1,100 @@
+외부 자료와 라이브러리
+
+데이터 출처
+
+화면에 미리 보이는 앞 다섯 행은 소수점 아래 네 자리로 반올림했습니다.
+
+붓꽃
+R. A. Fisher(1936), UCI Machine Learning Repository, CC BY 4.0 · scikit-learn에 들어 있는 데이터를 사용
+https://creativecommons.org/licenses/by/4.0/deed.ko
+https://archive.ics.uci.edu/dataset/53/iris
+
+유방암
+Wolberg, Mangasarian, Street, Street(1995), UCI Machine Learning Repository, CC BY 4.0 · scikit-learn에 들어 있는 데이터를 사용
+https://creativecommons.org/licenses/by/4.0/deed.ko
+https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic
+
+당뇨병
+Efron, Hastie, Johnstone, Tibshirani(2004) Least Angle Regression · scikit-learn(BSD 3-Clause)에 들어 있는 데이터를 사용
+https://www4.stat.ncsu.edu/~boos/var.select/diabetes.html
+
+반달
+scikit-learn make_moons로 만든 점
+https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html
+
+타이타닉
+Data obtained from http://hbiostat.org/data courtesy of the Vanderbilt University Department of Biostatistics. · titanic3의 1,309행에서 8열만 추리고 열 이름을 바꿈
+https://hbiostat.org/data/repo/titanic.html
+
+펭귄
+Gorman, Williams, Fraser(2014) / palmerpenguins(Horst, Hill, Gorman), CC0 1.0 · 네 열만 추리고 빈칸 있는 2행을 뺌
+https://creativecommons.org/publicdomain/zero/1.0/deed.ko
+https://allisonhorst.github.io/palmerpenguins/
+
+글꼴과 그림
+
+Pretendard와 D2Coding은 SIL OFL 1.1을 따릅니다.
+Pretendard 전문  fonts/Pretendard-OFL.txt
+D2Coding 전문  fonts/D2Coding-OFL.txt
+
+개념 그림은 goat-skn-ai/image-repo(https://github.com/goat-skn-ai/image-repo)의 그림을 그대로 쓰거나 고쳐 쓴 것과 이 저장소에서 만든 것입니다.
+
+실행 환경
+
+실행할 때 jsDelivr에서 Pyodide(MPL-2.0)와 NumPy, pandas, SciPy, scikit-learn(각각 BSD 3-Clause)을 내려받습니다. Pyodide와 파이썬 라이브러리는 이 저장소에 담지 않습니다.
+
+scikit-learn 데이터 미리 보기 이용 조건
+
+BSD 3-Clause License
+
+Copyright (c) 2007-2026 The scikit-learn developers.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+* Neither the name of the copyright holder nor the names of its
+  contributors may be used to endorse or promote products derived from
+  this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+빌드 결과에 포함된 Vue
+
+The MIT License (MIT)
+
+Copyright (c) 2018-present, Yuxi (Evan) You
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

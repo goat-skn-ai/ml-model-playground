@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300"
+ viewBox="0 0 480 300" font-family="Pretendard,sans-serif" font-size="18"
+ fill="#14233B" text-anchor="middle"><title>젠투를 찾는 분류 · 예시 10마리</title>
+ <rect width="480" height="300" fill="white"/>
+ <text x="240" y="34" font-size="22" font-weight="700">젠투를 찾는 분류 · 예시 10마리</text>
+ <text x="211" y="75" fill="#14233B">아델리 예측</text><text x="375" y="75" fill="#14233B">젠투 예측</text><text x="66" y="139" fill="#14233B">실제 아델리</text><rect x="131" y="92" width="160" height="86" fill="#DFEBFF"/><text x="211" y="130" fill="#14233B">맞힘 · TN</text><text x="211" y="158" fill="#14233B">4마리</text><rect x="295" y="92" width="160" height="86" fill="#FFF0E4"/><text x="375" y="130" fill="#14233B">잘못 고름 · FP</text><text x="375" y="158" fill="#14233B">1마리</text><text x="66" y="230" fill="#14233B">실제 젠투</text><rect x="131" y="183" width="160" height="86" fill="#FFF0E4"/><text x="211" y="221" fill="#14233B">놓침 · FN</text><text x="211" y="249" fill="#14233B">2마리</text><rect x="295" y="183" width="160" height="86" fill="#DFEBFF"/><text x="375" y="221" fill="#14233B">찾음 · TP</text><text x="375" y="249" fill="#14233B">3마리</text></svg>
