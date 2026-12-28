@@ -103,10 +103,12 @@ const note = '설명하려고 새로 그린 그림입니다. CIFAR-10 사진이 
         :title="title"
         axis="에폭"
         :start="1"
+        :mark="data.best - 1"
         :labels="['학습', '검증']"
         :series="[i, i + 2].map((j) => data.epochs.map((r) => r[j]))"
       />
     </div>
+    <p>검증 곡선의 동그라미는 검증 손실이 가장 낮아 고른 {{ data.best }}번째 에폭을 나타냅니다.</p>
     <table>
       <thead>
         <tr>

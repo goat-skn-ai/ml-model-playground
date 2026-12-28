@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { defineAsyncComponent, h, computed, ref, watch, watchEffect, nextTick } from 'vue'
+import { screen } from './deep/screen'
+import { computed, ref, watch, watchEffect, nextTick } from 'vue'
 import Catalog from './components/Catalog.vue'
 import Lesson from './components/Lesson.vue'
 import DataPreview from './components/DataPreview.vue'
@@ -21,16 +22,7 @@ import { groups } from './domain/catalog'
 import { data, files } from './domain/data'
 import { describe, fmt, models, defaults, link, hashFor, type Run } from './domain/model'
 import { suggest, where } from './domain/interpret'
-const Deep = defineAsyncComponent({
-  loader: () => import('./deep/Deep.vue'),
-  delay: 200,
-  loadingComponent: () => h('p', { role: 'status' }, '딥러닝 화면을 여는 중입니다.'),
-  errorComponent: () =>
-    h('main', { class: 'error', role: 'alert' }, [
-      h('p', '딥러닝 화면을 불러오지 못했습니다. 인터넷 연결을 확인하고 페이지를 새로 고쳐 주세요.'),
-      h('button', { type: 'button', onClick: () => window.location.reload() }, '새로 고침'),
-    ]),
-})
+const Deep = screen('Deep', () => import('./deep/Deep.vue'))
 const {
   deep,
   tuning,

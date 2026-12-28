@@ -26,7 +26,7 @@ watch(
 )
 function restore() {
   reset()
-  index.value = 0
+  index.value = firstCell()
 }
 function edit(e: Event, key: string) {
   const input = e.target as HTMLInputElement,
@@ -44,13 +44,16 @@ function edit(e: Event, key: string) {
 }
 const kernel = computed(() => keys.map((key) => c[key]))
 const m = computed(() => convolution(c.image, kernel.value, c.p, c.s))
-const index = ref(0),
+function firstCell() {
+  return Math.max(
+    0,
+    m.value.z.findIndex((v) => v !== 0),
+  )
+}
+const index = ref(firstCell()),
   row = computed(() => Math.floor(index.value / m.value.n)),
   col = computed(() => index.value % m.value.n)
-watch(
-  () => m.value.n,
-  () => (index.value = 0),
-)
+watch(m, () => (index.value = firstCell()))
 const patch = computed(() => m.value.patch(row.value, col.value))
 const sum = computed(
   () =>

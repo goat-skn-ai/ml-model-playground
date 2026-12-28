@@ -3,7 +3,7 @@ import { computed, shallowRef, ref, onUnmounted } from 'vue'
 import { closeCounts } from '../domain/paired'
 import { labelOffset, parameters, type FashionConfig, type FashionResult } from './fashion'
 import { options, range } from './options'
-import { record } from './records'
+import { record, fashionSummary } from './records'
 import { units, format } from './settings'
 import Chart from './Chart.vue'
 import Slide from './Slide.vue'
@@ -99,7 +99,14 @@ defineExpose({ canCompare, choose })
 const changed = computed(() =>
   (Object.keys(fields) as (keyof FashionConfig)[])
     .filter((key) => previous.value!.c[key] !== current.value!.c[key])
-    .map((key) => fields[key] + ' ' + previous.value!.c[key] + ' → ' + current.value!.c[key]),
+    .map(
+      (key) =>
+        fields[key] +
+        ' ' +
+        previous.value!.c[key].toLocaleString('ko-KR') +
+        ' → ' +
+        current.value!.c[key].toLocaleString('ko-KR'),
+    ),
 )
 const paired = computed(() => {
   const before = previous.value!.correct,
@@ -150,6 +157,7 @@ function run() {
     busy.value = false
     result.value = data
     const { history, best, correct } = data
+    const accuracy = history.map((row) => row[3])
     const item = {
       id: Date.now(),
       url,
@@ -158,15 +166,8 @@ function run() {
       best,
       correct,
       loss: history.map((row) => row[2]),
-      accuracy: history.map((row) => row[3]),
-      summary:
-        config.size +
-        '장 · 필터 ' +
-        config.k +
-        '개 · ' +
-        best +
-        '에폭 검증 정확도 ' +
-        format(history[best - 1][3]),
+      accuracy,
+      summary: fashionSummary({ c: config, best, accuracy }),
     }
     current.value = item
     try {
@@ -377,7 +378,7 @@ const vPixels = { mounted: draw, updated: draw }
               </tr>
             </tbody>
           </table>
-          <p>{{ paired }}</p>
+          <p v-if="changed.length">{{ paired }}</p>
         </template>
         <p v-else>다시 학습하면 이번 결과와 비교합니다.</p>
         <button @click="$emit('history')">실행 기록에서 고르기</button>

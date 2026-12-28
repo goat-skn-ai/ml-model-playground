@@ -1,10 +1,23 @@
 <script setup lang="ts">
+import { ref, onMounted, onUnmounted } from 'vue'
+const wrap = ref<HTMLElement>(),
+  overflow = ref(false)
+const observer = new ResizeObserver(() => {
+  const el = wrap.value
+  overflow.value = !!el && el.scrollWidth > el.clientWidth
+})
+onMounted(() => {
+  observer.observe(wrap.value!)
+  observer.observe(wrap.value!.querySelector('table')!)
+})
+onUnmounted(() => observer.disconnect())
 defineProps<{ matrix: number[][]; names: string[] }>()
 </script>
 <template>
   <h3>혼동 행렬</h3>
   <p>행은 실제 종류, 열은 예측한 종류입니다. 대각선은 맞힌 장수입니다.</p>
-  <div class="scroll-table" tabindex="0">
+  <p v-if="overflow">표를 옆으로 밀면 나머지 열이 보입니다.</p>
+  <div ref="wrap" class="scroll-table" tabindex="0">
     <table class="matrix-grid metrics">
       <thead>
         <tr>

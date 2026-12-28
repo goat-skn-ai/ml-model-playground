@@ -1,24 +1,28 @@
 <script setup lang="ts">
-import { ref, computed, defineAsyncComponent } from 'vue'
+import { screen } from './screen'
+import { ref, computed } from 'vue'
 import { units, type Unit } from './settings'
 const order = Object.keys(units) as Unit[]
 const pages = {
-  gradient: defineAsyncComponent(() => import('./Gradient.vue')),
-  backpropagation: defineAsyncComponent(() => import('./Backprop.vue')),
-  'save-load': defineAsyncComponent(() => import('./Restore.vue')),
-  review: defineAsyncComponent(() => import('./Review.vue')),
-  perceptron: defineAsyncComponent(() => import('./Perceptron.vue')),
-  activation: defineAsyncComponent(() => import('./Activation.vue')),
-  tensor: defineAsyncComponent(() => import('./Tensor.vue')),
-  'output-layer': defineAsyncComponent(() => import('./Output.vue')),
-  loss: defineAsyncComponent(() => import('./Loss.vue')),
-  optimizer: defineAsyncComponent(() => import('./Optimizer.vue')),
-  regularization: defineAsyncComponent(() => import('./Regularization.vue')),
-  convolution: defineAsyncComponent(() => import('./Convolution.vue')),
-  'fashion-mnist': defineAsyncComponent(() => import('./Fashion.vue')),
-  cifar10: defineAsyncComponent(() => import('./Cifar.vue')),
+  gradient: screen('Gradient', () => import('./Gradient.vue')),
+  backpropagation: screen('Backprop', () => import('./Backprop.vue')),
+  'save-load': screen('Restore', () => import('./Restore.vue')),
+  review: screen('Review', () => import('./Review.vue')),
+  perceptron: screen('Perceptron', () => import('./Perceptron.vue')),
+  activation: screen('Activation', () => import('./Activation.vue')),
+  tensor: screen('Tensor', () => import('./Tensor.vue')),
+  'output-layer': screen('Output', () => import('./Output.vue')),
+  loss: screen('Loss', () => import('./Loss.vue')),
+  optimizer: screen('Optimizer', () => import('./Optimizer.vue')),
+  regularization: screen('Regularization', () => import('./Regularization.vue')),
+  convolution: screen('Convolution', () => import('./Convolution.vue')),
+  'fashion-mnist': screen('Fashion', () => import('./Fashion.vue')),
+  'transfer-learning': screen('Transfer', () => import('./Transfer.vue')),
+  yolo: screen('Yolo', () => import('./Yolo.vue')),
+  cifar10: screen('Cifar', () => import('./Cifar.vue')),
 }
 import { format } from './settings'
+import { fashionSummary } from './records'
 import { terms } from './terms'
 import './deep.css'
 const props = defineProps<{ hash: string }>()
@@ -106,12 +110,14 @@ const runs = computed(() => {
                 regularization: '반달 모양 점을 나누며 학습과 검증 결과를 비교합니다.',
                 convolution: '커널을 옮기며 특징 지도의 각 칸이 어떻게 채워지는지 살펴봅니다.',
                 'fashion-mnist': '옷과 가방 등 열 가지를 구분하도록 합성곱 신경망을 학습합니다.',
+                'transfer-learning': '사진 분류 모델의 출력층을 바꿔 숫자를 읽는 과정을 봅니다.',
+                yolo: '물체의 위치와 종류를 찾는 과정을 보고 겹친 상자를 정리해 봅니다.',
                 cifar10: '작은 컬러 이미지를 분류하는 과정과 저장된 결과를 봅니다.',
               }[id]
             }}
           </p>
         </div>
-        <span>{{ id === 'cifar10' ? '예시' : '체험' }} →</span></a
+        <span>{{ ['cifar10', 'transfer-learning', 'yolo'].includes(id) ? '예시' : '체험' }} →</span></a
       >
     </template>
     <dialog ref="dialog" @close="history = false">
@@ -125,10 +131,12 @@ const runs = computed(() => {
           <a :href="run.url" @click="dialog?.close()">{{ run.title }}</a>
           <p>
             {{
-              run.summary ||
-              (run.reg
-                ? '검증 손실 ' + format(run.values[2]) + ' · 검증 정확도 ' + format(run.values[3])
-                : '마지막 손실 ' + format(run.loss.at(-1)))
+              run.url?.startsWith('#/deep-learning/fashion-mnist?') && run.c && run.accuracy
+                ? fashionSummary(run)
+                : run.summary ||
+                  (run.reg
+                    ? '검증 손실 ' + format(run.values[2]) + ' · 검증 정확도 ' + format(run.values[3])
+                    : '마지막 손실 ' + format(run.loss.at(-1)))
             }}
           </p>
           <button v-if="lab?.canCompare?.(run)" @click="compare(run)">비교</button>

@@ -14,6 +14,8 @@ export const units = {
   convolution: '12 합성곱·풀링',
   'fashion-mnist': '13 FashionMNIST',
   cifar10: '14 CIFAR-10 예시',
+  'transfer-learning': '15 전이학습 예시',
+  yolo: '16 YOLO 탐지 예시',
 }
 export type Unit = keyof typeof units
 export const widths = [4, 8, 16, 32, 64, 128],
