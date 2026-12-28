@@ -221,6 +221,32 @@ describe('해석', () => {
     [0.0999, '더 높'],
     [1 - 0.9, '과대적합'],
   ])('정확도 차이 %f', (d, msg) => expect(gapText(d, '검증')).toContain(msg))
+  it.each(['검증', '검증 평균', '테스트'])('%s 점수와 학습 점수의 차이를 지표별로 설명한다', (label) => {
+    const cases = [
+      [
+        -0.01,
+        `${label} 정확도가 학습 정확도보다 높습니다. 어떤 행을 뽑았는지에 따라 이런 차이가 날 수 있습니다.`,
+        `${label} R²가 학습 R²보다 높습니다. 어떤 행을 뽑았는지에 따라 이런 차이가 날 수 있습니다.`,
+      ],
+      [
+        0.1,
+        '학습 정확도가 훨씬 높습니다. 학습한 사례에 지나치게 맞춘 과대적합인지 살펴봅니다.',
+        '학습 R²가 훨씬 높습니다. 학습한 사례에 지나치게 맞춘 과대적합인지 살펴봅니다.',
+      ],
+      [
+        0.05,
+        '학습 정확도가 더 높습니다. 설정을 바꿨을 때도 이 차이가 남는지 비교할 만합니다.',
+        '학습 R²가 더 높습니다. 설정을 바꿨을 때도 이 차이가 남는지 비교할 만합니다.',
+      ],
+      [0, `학습 정확도와 ${label} 정확도가 비슷합니다.`, `학습 R²와 ${label} R²가 비슷합니다.`],
+    ] as const
+    for (const [delta, classification, regression] of cases) {
+      expect(gapText(delta, label)).toBe(classification)
+      const text = gapText(delta, label, 'R²')
+      expect(text).toBe(regression)
+      expect(text).not.toContain('정확도')
+    }
+  })
   it('한 번도 나누지 못한 경우', () => {
     const tree = { rows: 90, depth: 0, nodes: [[-1, -1, -2, -2, 90, 0]] } as Result['tree']
     expect(layout(tree, false).hidden).toBe(0)

@@ -159,7 +159,7 @@ const zeros = computed(() => unchanged.value.filter((row) => row.values[0] === '
   </details>
   <template v-if="report.kind !== 'settings'">
     <div class="scroll" tabindex="0">
-      <table>
+      <table :class="{ 'wide-values': current.config.dataset === 'penguins' }">
         <caption>
           {{
             data[current.config.dataset].name

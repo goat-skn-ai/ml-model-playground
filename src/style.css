@@ -1306,6 +1306,21 @@ footer {
   display: block;
 }
 @media (max-width: 580px) {
+  table.scores.wide-values,
+  #compare table.wide-values {
+    font-size: clamp(12px, 3.6vw, 15px);
+    letter-spacing: -0.035em;
+  }
+  .scores.wide-values th:first-child {
+    min-width: 3.3em;
+  }
+  .scores.wide-values :is(th, td),
+  #compare table.wide-values :is(th, td) {
+    padding-inline: 0.15em;
+  }
+  #compare table.wide-values td {
+    white-space: nowrap;
+  }
   #compare table:has(caption):not(.changes) {
     table-layout: auto;
   }

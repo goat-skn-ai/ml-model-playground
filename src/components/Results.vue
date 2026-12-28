@@ -59,7 +59,7 @@ const measures = computed(() => metrics(props.c, props.r, cv.value))
       </p></template
     >
     <div class="scroll" tabindex="0">
-      <table class="scores">
+      <table class="scores" :class="{ 'wide-values': c.dataset === 'penguins' }">
         <thead>
           <tr>
             <th>지표</th>
@@ -91,7 +91,7 @@ const measures = computed(() => metrics(props.c, props.r, cv.value))
     <h3>학습한 사례에만 잘 맞을까요?</h3>
     <p v-if="r.pairs">
       학습 R²에서 {{ label }} R²를 빼면 <b>{{ fmt(gap(r)) }}</b>입니다.
-      {{ gapText(gap(r), label).replaceAll('정확도가', 'R²가').replaceAll('정확도와', 'R²와') }}
+      {{ gapText(gap(r), label, 'R²') }}
     </p>
     <p v-else>
       학습 정확도에서 {{ label }} 정확도를 빼면 <b>{{ fmt(gap(r)) }}</b>입니다.

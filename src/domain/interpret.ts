@@ -27,16 +27,15 @@ export function direction(n: number) {
 }
 const roundedGap = (value: number) => Math.round(value * 1e10) / 1e10
 export const gap = (r: Result) => (r.train.r2 ?? r.train.accuracy) - (r.score.r2 ?? r.score.accuracy)
-export function gapText(delta: number, where: string) {
+export function gapText(delta: number, where: string, metric: '정확도' | 'R²' = '정확도') {
   const d = roundedGap(delta)
   if (d < 0)
-    return (
-      where + ' 정확도가 학습 정확도보다 높습니다. 어떤 행을 뽑았는지에 따라 이런 차이가 날 수 있습니다.'
-    )
+    return `${where} ${metric}가 학습 ${metric}보다 높습니다. 어떤 행을 뽑았는지에 따라 이런 차이가 날 수 있습니다.`
   if (d >= 0.1)
-    return '학습 정확도가 훨씬 높습니다. 학습한 사례에 지나치게 맞춘 과대적합인지 살펴봅니다.'
-  if (d >= 0.05) return '학습 정확도가 더 높습니다. 설정을 바꿨을 때도 이 차이가 남는지 비교할 만합니다.'
-  return '학습 정확도와 ' + where + ' 정확도가 비슷합니다.'
+    return `학습 ${metric}가 훨씬 높습니다. 학습한 사례에 지나치게 맞춘 과대적합인지 살펴봅니다.`
+  if (d >= 0.05)
+    return `학습 ${metric}가 더 높습니다. 설정을 바꿨을 때도 이 차이가 남는지 비교할 만합니다.`
+  return `학습 ${metric}와 ${where} ${metric}가 비슷합니다.`
 }
 export function baseline(delta: number) {
   if (Math.abs(delta) < 1e-10) return '가장 많은 종류만 답한 기준 모델과 정확도가 같습니다.'
