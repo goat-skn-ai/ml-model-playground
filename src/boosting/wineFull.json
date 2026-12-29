@@ -1,0 +1,37 @@
+{
+  "source": [
+    "from sklearn.datasets import load_wine",
+    "from sklearn.model_selection import train_test_split",
+    "from xgboost import XGBClassifier",
+    "",
+    "# 열 이름을 유지한 표로 읽습니다.",
+    "X, y = load_wine(as_frame=True, return_X_y=True)",
+    "# 평가용 25%, 나머지 중 검증용 20%를 분리합니다.",
+    "# 품종 비율을 유지하고 무작위 분할을 재현합니다.",
+    "X, test, y, target = train_test_split(",
+    "    X, y, test_size=0.25, random_state=42, stratify=y)",
+    "X, valid, y, answers = train_test_split(",
+    "    X, y, test_size=0.2, random_state=42, stratify=y)",
+    "model = XGBClassifier(",
+    "    n_estimators=80, learning_rate=0.05, max_depth=3,",
+    "    objective='multi:softprob',  # 품종별 확률 예측",
+    "    eval_metric='mlogloss',",
+    "    random_state=42, n_jobs=1,  # 난수 고정, 한 작업씩 실행",
+    ")",
+    "# 열 단계 간격과 마지막에 기록을 표시합니다.",
+    "model.fit(X, y, eval_set=[(X, y), (valid, answers)], verbose=10)",
+    "print('평가 정확도', model.score(test, target))"
+  ],
+  "out": [
+    "[0]\tvalidation_0-mlogloss:1.02975\tvalidation_1-mlogloss:1.02779",
+    "[10]\tvalidation_0-mlogloss:0.56999\tvalidation_1-mlogloss:0.60485",
+    "[20]\tvalidation_0-mlogloss:0.30074\tvalidation_1-mlogloss:0.35286",
+    "[30]\tvalidation_0-mlogloss:0.16403\tvalidation_1-mlogloss:0.22226",
+    "[40]\tvalidation_0-mlogloss:0.09692\tvalidation_1-mlogloss:0.16070",
+    "[50]\tvalidation_0-mlogloss:0.06357\tvalidation_1-mlogloss:0.13359",
+    "[60]\tvalidation_0-mlogloss:0.04556\tvalidation_1-mlogloss:0.11539",
+    "[70]\tvalidation_0-mlogloss:0.03578\tvalidation_1-mlogloss:0.11077",
+    "[79]\tvalidation_0-mlogloss:0.03132\tvalidation_1-mlogloss:0.11110",
+    "평가 정확도 1.0"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "source": [
+    "from sklearn.datasets import load_wine",
+    "from xgboost import XGBClassifier",
+    "",
+    "# 열 이름을 유지한 표로 읽습니다.",
+    "wine = load_wine(as_frame=True)",
+    "rows = [11, 12, 47, 80, 111, 71, 169, 149, 175]",
+    "X = wine.data[['alcohol', 'color_intensity']]",
+    "model = XGBClassifier(n_estimators=2, learning_rate=0.5,",
+    "                      max_depth=1, reg_lambda=1)",
+    "model.fit(X.iloc[rows], wine.target.iloc[rows])",
+    "# 5번 와인과 새 와인의 품종별 확률을 소수 셋째 자리까지 표시합니다.",
+    "for row in model.predict_proba(X.iloc[[rows[4], 177]]):",
+    "    print(*(f'{v:.3f}' for v in row))"
+  ],
+  "out": ["0.185 0.637 0.178", "0.394 0.133 0.473"]
+}

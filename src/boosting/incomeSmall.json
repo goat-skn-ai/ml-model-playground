@@ -1,0 +1,21 @@
+{
+  "source": [
+    "import pandas as pd",
+    "from lightgbm import LGBMClassifier",
+    "",
+    "X = pd.DataFrame({",
+    "    'age': [22,25,28,31,34,38,42,45,48,52,57,63],",
+    "    'hours': [38,45,42,55,30,48,50,60,20,40,35,25]",
+    "})",
+    "y = [0,1,0,0,1,0,1,1,0,1,1,0]",
+    "model = LGBMClassifier(",
+    "    n_estimators=2, learning_rate=0.5, num_leaves=3,",
+    "    min_child_samples=2, verbose=-1,  # 학습 메시지 생략",
+    ")",
+    "model.fit(X, y)",
+    "people = pd.DataFrame({'age': [45, 50], 'hours': [60, 28]})",
+    "for p in model.predict_proba(people)[:, 1]:",
+    "    print(f'{p:.3f}')"
+  ],
+  "out": ["0.843", "0.157"]
+}

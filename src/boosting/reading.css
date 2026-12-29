@@ -1,0 +1,165 @@
+.reading {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+  font-variant-numeric: tabular-nums;
+}
+.reading .sticky {
+  position: sticky;
+  gap: 0.5rem;
+  padding-block: 0.55rem;
+}
+.reading nav {
+  gap: 0.2rem 0.9rem;
+}
+.reading section[id] {
+  scroll-margin-top: 9rem;
+  padding: 2rem 0;
+}
+.reading h3 {
+  margin: 2.2rem 0 0.65rem;
+  color: var(--green);
+}
+.reading p {
+  max-width: 48em;
+  margin: 0.7rem 0;
+}
+.reading figure,
+.reading .formula {
+  background: var(--area);
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  margin: 1.15rem 0;
+}
+.reading figure svg {
+  display: block;
+}
+.reading figcaption,
+.reading .note {
+  font-size: var(--small);
+  color: var(--sub);
+  margin-top: 0.55rem;
+}
+.reading .formula {
+  border-left: 3px solid var(--green);
+  line-height: 1.95;
+  white-space: pre-wrap;
+}
+.reading .source {
+  font-weight: 650;
+  color: var(--green);
+  margin-top: 1.5rem;
+}
+.reading tr.focus {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+}
+.reading .scroll {
+  overflow: auto;
+  margin-bottom: 1rem;
+}
+.reading summary {
+  cursor: pointer;
+  color: var(--link);
+  font-weight: 600;
+}
+.reading details {
+  margin: 1rem 0;
+  padding: 0.75rem 0;
+}
+.reading pre {
+  white-space: pre;
+  word-break: normal;
+}
+.reading .end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  margin: 2rem 0;
+}
+@media (max-width: 850px) {
+  .reading .sticky h1 {
+    font-size: 1.35rem;
+  }
+  .reading nav button,
+  .reading .compact {
+    font-size: 0.9rem;
+    padding: 0;
+  }
+  .reading .sticky {
+    gap: 0.25rem;
+  }
+  .reading figure,
+  .reading .formula {
+    padding: 0.7rem;
+  }
+  .reading :is(th, td) {
+    padding: 0.45rem;
+  }
+}
+.reading .scroll,
+.reading pre {
+  max-height: none;
+  height: auto;
+}
+.reading pre {
+  width: max-content;
+  max-width: none;
+  overflow: visible;
+  margin: 0;
+}
+.reading .word-table {
+  white-space: normal;
+  table-layout: fixed;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.reading .word-table :is(th, td) {
+  padding: 0.5rem 0.32rem;
+  vertical-align: top;
+}
+.reading .word-table :first-child:is(th, td) {
+  width: 30%;
+}
+.reading .word-table :last-child:is(th, td) {
+  width: 42%;
+}
+.reading .sides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 0.6rem;
+}
+.reading .sides .formula {
+  margin: 0;
+}
+.reading .formula span {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+  text-wrap: pretty;
+}
+.reading ol {
+  line-height: 1.9;
+  columns: 2 17rem;
+  padding-left: 1.6rem;
+}
+.reading li {
+  break-inside: avoid;
+}
+.reading .total {
+  background: var(--area);
+  margin: 1rem 0;
+  border-left: 3px solid var(--green);
+}
+.reading .total .formula {
+  margin: 0;
+  border: none;
+}
+.reading .total .formula + .formula {
+  padding-top: 0;
+  font-weight: 700;
+}
+.reading .formula > div {
+  text-wrap: balance;
+}

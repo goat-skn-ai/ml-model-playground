@@ -43,3 +43,9 @@ npm run build
 ## SVR
 
 `#/svr`에서 커널, C, 허용 오차(epsilon), rbf의 gamma를 바꿉니다. 매번 학습할 행에서 입력과 정답을 표준화하고 예측을 원래 단위로 되돌려 평가합니다. 띠는 예측선 위아래로 허용하는 오차이고 테두리는 서포트 벡터입니다. 학습점이 500개를 넘으면 테두리를 생략합니다. 입력이 여러 열이면 점수는 모든 열로 계산하고 그림은 한 열로 따로 학습합니다.
+
+## 부스팅 예시
+
+XGBoost와 LightGBM은 손계산과 저장된 결과로 살펴봅니다. Adult Income과 California Housing은 결과 수치만 제공합니다.
+
+Aeberhard, S. & Forina, M. (1992). Wine. UCI Machine Learning Repository. https://doi.org/10.24432/C5PC7J · CC BY 4.0 · scikit-learn에서 10행의 두 입력 열과 정답을 발췌했습니다.

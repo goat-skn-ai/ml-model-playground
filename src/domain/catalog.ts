@@ -1,3 +1,4 @@
+import { examples } from '../boosting/registry'
 type Entry = [string, '분류' | '회귀' | '분류·회귀', string]
 export const groups: { name: string; items: Entry[] }[] = [
   {
@@ -39,6 +40,11 @@ export const groups: { name: string; items: Entry[] }[] = [
   },
   {
     name: '부스팅',
-    items: [['Gradient Boosting', '분류·회귀', '앞선 예측의 오차를 줄이도록 모델을 더합니다.']],
+    items: [
+      ['Gradient Boosting', '분류·회귀', '앞선 예측의 오차를 줄이도록 모델을 더합니다.'],
+      ...examples.map(({name, intro}): Entry => [name, '분류·회귀', intro]),
+    ],
   },
 ]
+import { link as modelLink } from './model'
+export const link = (name: string) => examples.find(e => e.name === name)?.href ?? modelLink(name)

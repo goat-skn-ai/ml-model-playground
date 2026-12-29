@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { exampleNamed } from '../boosting/registry'
 import { ref } from 'vue'
-import { groups } from '../domain/catalog'
-import { link } from '../domain/model'
+import { groups, link } from '../domain/catalog'
 const filter = ref('전체')
 </script>
 <template>
@@ -36,7 +36,7 @@ const filter = ref('전체')
                   <b>{{ title }}</b> <small v-if="!title.endsWith(kind)">{{ kind }}</small>
                   <p>{{ description }}</p>
                 </div>
-                <span>열기 →</span>
+                <span>{{ exampleNamed(title) ? '예시' : '열기' }} →</span>
               </a>
             </template>
           </section>

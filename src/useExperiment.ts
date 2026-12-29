@@ -1,3 +1,4 @@
+import { examples } from './boosting/registry'
 import { ref, computed, shallowRef, onMounted, onBeforeUnmount, nextTick, watch } from 'vue'
 import {
   hashFor,
@@ -102,9 +103,12 @@ export function useExperiment() {
   let visit = 0
   const deepRoute = () => deepHash() ? { hash: location.hash, key: ++visit } : null
   const deep = ref(deepRoute())
+  const exampleRoute = () => examples.find(e => e.href === location.hash.split('?')[0])
+  const example = shallowRef(exampleRoute())
   function route() {
+    example.value = exampleRoute()
     deep.value = deepRoute()
-    if (deep.value) {
+    if (deep.value || example.value) {
       window.scrollTo(0, 0)
       return
     }
@@ -125,7 +129,7 @@ export function useExperiment() {
   watch(
     c,
     () => {
-      if (!deepHash() && !home.value) history.replaceState(null, '', hashFor(c.value))
+      if (!deepHash() && !exampleRoute() && !home.value) history.replaceState(null, '', hashFor(c.value))
     },
     { deep: true },
   )
@@ -268,7 +272,7 @@ export function useExperiment() {
   onMounted(() => {
     window.addEventListener('hashchange', route)
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (!deepHash() && !worker && phase.value === 'loading') prepare()
+      if (!deepHash() && !exampleRoute() && !worker && phase.value === 'loading') prepare()
     }))
   })
   onBeforeUnmount(() => {
@@ -276,6 +280,7 @@ export function useExperiment() {
     window.removeEventListener('hashchange', route)
   })
   return {
+    example,
     deep,
     tuning,
     search,

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { exampleNamed } from './boosting/registry'
 import { screen } from './deep/screen'
 import { computed, ref, watch, watchEffect, nextTick } from 'vue'
 import Catalog from './components/Catalog.vue'
@@ -18,12 +19,13 @@ import { jump, read, save, useExperiment } from './useExperiment'
 import { reading } from './domain/copy'
 import { changedNames } from './domain/compare'
 import { code } from './domain/code'
-import { groups } from './domain/catalog'
+import { groups, link } from './domain/catalog'
 import { data, files } from './domain/data'
-import { describe, fmt, models, defaults, link, hashFor, type Run } from './domain/model'
+import { describe, fmt, models, defaults, hashFor, type Run } from './domain/model'
 import { suggest, where } from './domain/interpret'
 const Deep = screen('Deep', () => import('./deep/Deep.vue'))
 const {
+  example,
   deep,
   tuning,
   search,
@@ -57,7 +59,7 @@ watchEffect(() => {
   document.documentElement.style.fontSize = [100, 112.5, 125][scale.value] + '%'
   save('dark', dark.value)
   save('scale', scale.value)
-  document.title = deep.value ? '딥러닝 체험' : (home.value ? '' : model.value.name + ' · ') + '머신러닝 모델 체험'
+  document.title = deep.value ? '딥러닝 체험' : (example.value ? example.value.name + ' · ' : home.value ? '' : model.value.name + ' · ') + '머신러닝 모델 체험'
 })
 const probe = ref(0)
 watch(
@@ -149,7 +151,7 @@ function apply() {
   <div class="wrap">
     <Deep v-if="deep" :hash="deep.hash" :key="deep.key" />
     <template v-else>
-    <div class="engine" role="status" :class="{ error: phase === 'error' }">
+    <div v-if="!example" class="engine" role="status" :class="{ error: phase === 'error' }">
       <span :class="phase">{{ status }}</span>
       <button class="link" v-if="phase === 'error' || phase === 'stopped'" @click="prepare">
         다시 시도
@@ -158,21 +160,31 @@ function apply() {
         {{ busy ? '실행 멈춤' : '준비 멈춤' }}
       </button>
     </div>
-    <Catalog v-if="home" />
+    <Catalog v-if="home && !example" />
     <div v-else class="spread">
       <aside>
         <a href="#/">← 모델 목록</a>
-        <details v-for="group in groups" :key="group.name" :open="group.name === model.group">
+        <details v-for="group in groups" :key="group.name" :open="group.name === (example ? '부스팅' : model.group)">
           <summary>{{ group.name }}</summary>
-          <div v-for="[name] in group.items" :key="name" :class="{ active: name === model.name }">
-            <a v-if="name !== model.name" :href="link(name)">{{ name }}</a><template v-else>{{
+          <div v-for="[name] in group.items" :key="name" :class="{ active: name === (example?.name ?? model.name) }">
+            <a v-if="name !== (example?.name ?? model.name)" :href="link(name)">{{ name }} <small v-if="exampleNamed(name)">예시</small></a><template v-else>{{
               name
             }}</template>
+            <small v-if="example?.name === name"> 예시</small>
           </div>
         </details>
         <button class="link" @click="open('history')">실행 기록 ({{ local.length }})</button>
       </aside>
-      <main>
+      <main v-if="example" class="reading">
+        <div class="book-heading sticky">
+          <h1 tabindex="-1">{{ example.name }}</h1>
+          <nav><a class="compact" href="#/">목록</a>
+            <button v-for="(text,id) in {changes:'달라진 점', walk:'작은 예', params:'하이퍼파라미터', python:'코드', saved:'실행 결과'}" :key="id" @click="jump(id)">{{ text }}</button>
+          </nav>
+        </div>
+        <component :is="example.page" />
+      </main>
+      <main v-else>
         <div class="book-heading sticky">
           <h1 tabindex="-1">{{ model.name }}</h1>
           <nav>
