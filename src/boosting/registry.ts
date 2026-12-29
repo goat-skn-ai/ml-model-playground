@@ -14,5 +14,10 @@ export const examples: ReturnType<typeof entry>[] = [
     '값을 구간으로 묶고 오차를 가장 많이 줄일 수 있는 곳부터 나눕니다.',
     () => import('./LightGBM'),
   ),
+  entry(
+    'CatBoost',
+    '글자로 된 열을 스스로 처리하고 같은 층에서 같은 질문으로 나눕니다.',
+    () => import('./CatBoost'),
+  ),
 ]
 export const exampleNamed = (name: string) => examples.find((e) => e.name === name)

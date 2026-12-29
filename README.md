@@ -46,6 +46,6 @@ npm run build
 
 ## 부스팅 예시
 
-XGBoost와 LightGBM은 손계산과 저장된 결과로 살펴봅니다. Adult Income과 California Housing은 결과 수치만 제공합니다.
+XGBoost, LightGBM, CatBoost는 손계산과 저장된 결과로 살펴봅니다. Adult Income과 California Housing은 결과 수치만 제공합니다.
 
 Aeberhard, S. & Forina, M. (1992). Wine. UCI Machine Learning Repository. https://doi.org/10.24432/C5PC7J · CC BY 4.0 · scikit-learn에서 10행의 두 입력 열과 정답을 발췌했습니다.

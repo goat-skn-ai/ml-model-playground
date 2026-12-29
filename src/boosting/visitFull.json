@@ -1,0 +1,17 @@
+{
+  "source": [
+    "from catboost import CatBoostClassifier",
+    "# 아래에서 난수 고정, 한 작업씩 실행, 기록 생략, 파일 생성 금지를 지정합니다.",
+    "adult_model = CatBoostClassifier(",
+    "    iterations=200,",
+    "    depth=5,",
+    "    learning_rate=0.08,",
+    "    verbose=False,",
+    "    random_state=42,",
+    "    thread_count=1,",
+    "    allow_writing_files=False",
+    ")",
+    "adult_model.fit(adult_X_train_raw, adult_y_train, cat_features=cat_features)"
+  ],
+  "out": []
+}
